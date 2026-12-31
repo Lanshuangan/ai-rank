@@ -176,17 +176,7 @@ function reportData(s,selection={}){
   const origin=ref?.tool||unique('tool');
   const tool=selection.hideTool?'工具已隐藏':origin||(!s.opts.input?s.label:'工具未记录');
   const model=selection.hideModel?'模型已隐藏':ref?.model||(unique('tool')===origin?unique('model'):'')||'模型未记录';
-  const year=Number(s.period.match(/(\d{4})\.\d{2}\.\d{2}$/)?.[1])||s.opts.year||new Date().getFullYear();
-  let metric;
-  if(selection.metric){
-    const m=selection.metric;
-    check(t.highest>1&&refs.includes(m.at),'工时对比需要同一代表事项的证据轮次');
-    metric={before:m.before,after:m.after,basis:m.basis,same:m.same,checked:m.checked};
-    require('./copy.cjs').measure(metric);
-  }
-  const style=selection.style??0;
-  check([0,1,2].includes(style),'style 应为 0、1 或 2');
-  return {...t,period:s.period,year,focus,tool,model,style,metric,partial:Object.values(s.stats).some(Boolean),project:s.opts.project,sample:!!s.opts.sample};
+  return {...t,period:s.period,focus,tool,model,partial:Object.values(s.stats).some(Boolean),project:s.opts.project,sample:!!s.opts.sample};
 }
 function cli(args) {
   const [cmd,run,arg,arg2]=args;

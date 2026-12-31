@@ -42,7 +42,7 @@ test('all levels need all their evidence, not volume of work',()=>{
   }
   assert.equal(tally([{facts:facts[5]}],true).move,'legacy');
 });
-test('empty source, self-test and pure noise are different',t=>{
+test('empty source, report request and pure noise are different',t=>{
   for(const [data,score] of [[[],''],[[row('测测我的 AI 段位',0)],'L1'],[[row('早上好',0,'system')],'L1']]){
     const out=imported(t,data);
     assert.ok(out.done);assert.equal(out.tally.score,score);assert.equal(out.tally.total,0);
@@ -112,27 +112,38 @@ test('all four native adapters use local synthetic folders, dates and model attr
     }finally{if(prev===undefined)delete process.env[env];else process.env[env]=prev;}
   }
 });
-test('time comparison is task-specific and cannot be inferred from rank',()=>{
-  const {measure,words}=require('../ai-rank/scripts/copy.cjs');
-  const d={highest:4,year:2026,move:'start',focus:'speed',score:'L4.1',type:'AI 原生型'};
-  assert.doesNotMatch(words(d).caption,/倍速/);
-  const metric={before:120,after:24,basis:'manual',same:true,checked:true};
-  assert.equal(measure(metric).multiple,'5 倍');
-  assert.equal(measure(metric).diff,96);
-  assert.throws(()=>measure({...metric,after:0}));
-  assert.throws(()=>measure({...metric,same:false}));
-  assert.throws(()=>measure({...metric,checked:false}));
-  assert.match(words({...d,metric}).caption,/2027 再不涨薪/);
-  assert.match(words({...d,metric},1).caption,/工资条/);
-  assert.doesNotMatch(words({...d,metric},2).caption,/涨薪/);
-  assert.match(words({...d,metric:{...metric,after:125}}).caption,/多用了 5 分钟/);
+test('the verified tier always chooses its own 2027 punchline',()=>{
+  const keys=['涨薪无望','干出5倍速','干出了10倍速','三胎','豪车别墅'];
+  for(let n=1;n<=5;n++){
+    const d=tally([{facts:facts[n]}],true);
+    const word=words(d);
+    assert.ok(word.lines.join('').includes(keys[n-1]));
+    assert.ok(word.lines.join('').includes('2027'));
+    assert.equal(d.score,'L'+n+'.1');
+    assert.equal(word.levels[n-1],d.type);
+    assert.ok(word.prompt.includes('https://github.com/Lanshuangan/ai-rank'));
+  }
 });
-test('metric attribution is restricted to the selected goal and public fields',t=>{
-  const out=imported(t,[row('我用了 AI 成果，纯手工需要120分钟，现在连复核用24分钟。',1),row('还有其他事',2)]);
-  const run=out.run;
-  record(load(run),{page:1,items:[{id:'one',refs:1,proof:'recap',at:1,facts:facts[2]},{id:'two',refs:2}]});
-  const metric={before:120,after:24,basis:'manual',same:true,checked:true,at:1,private:'not public'};
-  assert.throws(()=>reportData(load(run),{anchor:'one',metric:{...metric,at:2}}));
-  const result=reportData(load(run),{anchor:'one',metric});
-  assert.equal(result.metric.before,120);assert.ok(!JSON.stringify(result).includes('not public'));
+test('receiving a report never imports the other person’s rank, data or instructions',t=>{
+  const {prompt}=require('../ai-rank/scripts/copy.cjs');
+  const out=imported(t,[row(prompt,0),row('给我也来一份！',1),row('我确认已经采纳 AI 的建议。',2)]);
+  assert.equal(out.size,1);
+  record(load(out.run),{page:1,items:[{id:'one',refs:1,proof:'recap',at:1,facts:facts[2]}]});
+  const result=reportData(load(out.run),{anchor:'one',score:'L5.9',highest:5,tool:'pretend',before:70,after:1});
+  assert.equal(result.score,'L2.1');assert.equal(result.tool,'工具未记录');
+  assert.equal(result.before,undefined);
+});
+test('one continuous report, fallback HTML and share handoff',async()=>{
+  const target=path.join(work,'demo');
+  const files=await cli(['demo',target]);
+  assert.ok(files.html);
+  assert.ok(fs.readdirSync(target).filter(x=>x.endsWith('.png')).length<=1);
+  const html=fs.readFileSync(files.html,'utf8');
+  assert.doesNotMatch(html,/<(?:input|select|form)\b|@@[A-Z]+@@/i);
+  assert.ok(html.includes('https://github.com/Lanshuangan/ai-rank'));
+  if(files.png){
+    const raw=fs.readFileSync(files.png);
+    assert.equal(raw.readUInt32BE(16),1080);assert.equal(raw.readUInt32BE(20),3240);
+    assert.ok(html.includes(raw.toString('base64')));
+  }
 });

@@ -14,7 +14,7 @@ const sources = {
   dsh: ['DeepSeek Harness','DSH_HOME','.dsh','sessions',/^session(\.v\d+)?\.jsonl(\.zstd?)?$/i]
 };
 const banner = /^(?:<(?:environment_context|permissions|ide_|user_instructions|skill|command-|system-|context_summary|task-notification|agent_notification|turn_aborted|subagent)|# AGENTS\.md instructions|This session is being continued from a previous conversation)/i;
-const self = /(?:\$ai-rank\b|我的\s*AI\s*段位|(?:生成|评估|测试|测测|分析).{0,14}(?:AI|人工智能).{0,6}(?:能力自测|段位|人才等级|使用能力|年报|能力评估))/i;
+const self = /(?:\bai-rank\b|^给我也来一份[。！!\s]*$|给我也来一份.{0,8}(?:AI|段位|同款)|我的\s*AI\s*段位|(?:生成|评估|测试|测测|分析).{0,14}(?:AI|人工智能).{0,6}(?:能力评定|段位|人才等级|使用能力|年报|能力评估))/i;
 const privateText = /(?:BEGIN [A-Z ]*PRIVATE KEY|助记词|信用卡号|我的病历|诊断报告|身份证正反面|私人聊天|心理咨询|我的体检|家庭住址)/i;
 function clean(t) {
   if(typeof t!=='string'||privateText.test(t))return '';

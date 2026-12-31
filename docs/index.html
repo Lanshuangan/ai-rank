@@ -4,319 +4,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
-<meta name="description" content="你用 AI 省了一步，还是给整件事装上了重播键？选一句，免费生成你的 AI 段位卡。">
-<link rel="icon" href="data:,"><title>我的 AI 段位｜给工资条一点暗示</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="把这份报告扔给你的 AI 搭档，说「给我也来一份！」。让 AI 核对本人的工作记录，生成一张完整段位长图。">
+<link rel="icon" href="data:,">
+<title>我的 AI 段位 · 给我也来一份！</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#f9f9ff;background:#090a18;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}button,a,input,select{font:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation;text-decoration:none}button{background:none;border:0;padding:0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #c5ff73;outline-offset:3px}input:focus{outline-color:#ab9fff}
-[hidden]{display:none!important}main{width:min(1100px,91%);margin:0 auto 44px}header,.row,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:21px 0;border-bottom:1px solid #34354a;font-weight:800;font-size:21px}header .brand{white-space:nowrap}header b{font-size:29px;vertical-align:-2px;color:#c5ff73;margin-right:10px}
-header a{color:#c5ff73;font-size:15px}p,h1,h2,h3{margin:0}.tag{color:#c5ff73;font-weight:700;font-size:15px}.muted{color:#b4b6cd;font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,6vw,88px);align-items:start;padding:40px 0 30px}
-#intro{position:relative;min-height:548px;isolation:isolate}#intro img{position:absolute;z-index:-1;right:0;bottom:-12px;width:89%;pointer-events:none;mask-image:linear-gradient(transparent 0%,black 34%)}h1{font-size:clamp(40px,4.4vw,60px);letter-spacing:-.04em;line-height:1.24;margin:14px 0}h2{font-size:24px;margin:0 0 6px}#choices{margin:16px 0 13px}#choices button{display:flex;width:100%;text-align:left;align-items:center;gap:16px;padding:15px 3px;border-top:1px solid #34354a;line-height:1.45}#choices button:last-child{border-bottom:1px solid #34354a}#choices button:hover,#choices button:focus-visible{color:#c5ff73;background:#141629}
-#choices b{font:700 29px Arial;min-width:42px}#choices span{flex:1;font-size:16px;font-weight:600}#choices i{font-size:23px;font-style:normal;color:#a6a7c7}#choices small{display:block;color:#a8adc9;font-weight:400;font-size:13px;margin-top:3px}
-.viewer{width:100%;max-width:510px;justify-self:center}#card,#report{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 0 0 1px #34354a}.switch{margin:0 0 15px;justify-content:flex-start;gap:9px}.switch button{padding:7px 12px;color:#bdc0da;font-weight:600;font-size:15px;white-space:nowrap;border:1px solid #42435c;border-radius:22px}.switch button[aria-pressed=true]{background:#e5e3fc;color:#16152e;border-color:#e5e3fc}.switch #again{margin-left:auto;border:0;color:#c5ff73;padding-right:2px}.btn{display:block;text-align:center;border-radius:10px;font-weight:700;padding:13px 10px;border:1px solid #434460;flex:1;background:#191a30}.primary{background:#c5ff73;color:#101122;border-color:#c5ff73}.btn:hover{border-color:white}.row.saves{margin:16px 0 9px}.section{border-top:1px solid #35364c;margin-top:20px;padding-top:18px}.link{color:#c5ff73;font-weight:600;font-size:15px}.quote{background:#1b1c34;white-space:pre-line;padding:15px 17px;border-radius:12px;line-height:1.75;user-select:all;overflow-wrap:anywhere;color:#f3f2ff;margin-top:12px}#status{font-size:14px;color:#c5ff73;min-height:23px}#nickname{font-size:38px;line-height:1.35;margin:5px 0}#note{color:#c2c4dc}#styles{margin:10px 0 12px;gap:7px}
-details{margin-top:16px}summary{cursor:pointer;color:#d9dbf7;font-weight:600}details p{font-size:14px;margin:12px 0;color:#b9bdd9}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.fields label{min-width:0;font-size:14px}.fields input,select{display:block;width:100%;background:#1b1c34;border:1px solid #41435f;padding:9px 10px;border-radius:8px;margin-top:4px;font-size:16px}.check{margin:15px 0;display:block;font-size:14px}input[type=checkbox]{accent-color:#c5ff73;vertical-align:-2px;width:16px;height:16px}.warn{color:#ffc991;font-size:14px}#install{scroll-margin:20px;background:#1a1b30;border-radius:18px;padding:27px 30px;margin:5px auto 0}#install .row{margin-top:16px}#install h2{margin-bottom:5px}#command{font-size:15px;overflow-wrap:anywhere;user-select:all;color:#f5f4ff}#installed{color:#c5ff73}#install .link{display:inline-block;margin:8px 0}.foot{margin:22px auto 0;text-align:center}#photoTip{font-size:13px;text-align:center}#styleHead{font-size:17px}
-@media(max-width:800px){main{width:min(91%,520px)}header{padding:12px 0;font-size:18px}header a{font-size:14px}header b{font-size:23px}.grid{grid-template-columns:1fr;gap:20px;padding:16px 0 24px}#intro{min-height:0;padding:12px 0 7px}#intro img{width:45%;right:-4%;bottom:0;mask-image:linear-gradient(90deg,transparent 0%,black 47%)}h1{font-size:clamp(29px,7.8vw,42px);line-height:1.3;margin:7px 0}h2{font-size:20px}#choices{margin:10px 0}#choices button{gap:9px;padding:12px 0}#choices b{font-size:24px;min-width:34px}#choices span{font-size:15px}#choices small{font-size:12px}.switch{margin:0 0 12px;gap:7px}.switch button{padding:6px 10px;font-size:14px}#styles button{flex:1}#nickname{font-size:29px}.btn{font-size:15px;padding:11px 6px}.row.saves{margin-top:12px}#install{padding:18px 16px}.row{gap:8px}#install .row{flex-wrap:wrap}#install .btn{min-width:120px}.section{margin-top:13px;padding-top:14px}.viewer{max-width:100%}#styleHead{display:none}.mobilehide{display:none}#styles{margin-top:0}.tag{font-size:13px}#result{gap:15px}}
+*{box-sizing:border-box}body{margin:0;color:#f8f8ff;background:#090a18;font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif}button,a{cursor:pointer;font:inherit;color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #c5ff73;outline-offset:3px}
+main{width:min(90%,1050px);margin:0 auto 34px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-weight:bold;font-size:21px;padding:22px 0;border-bottom:1px solid #34354a}header b{font-size:30px;vertical-align:-2px;color:#c5ff73;margin-right:10px}header a{color:#c5ff73;font-size:16px}
+h1,h2,p{margin:0}h1{font-size:clamp(38px,5vw,71px);line-height:1.26;letter-spacing:-.04em;margin:12px 0 18px}h1 span{color:#c5ff73}h2{font-size:24px}#hero{display:grid;grid-template-columns:1.22fr 1fr;gap:4%;align-items:center;position:relative;padding:50px 0 16px}#intro{position:relative;z-index:1}.knot{width:100%;display:block}.tag{color:#c5ff73;font-weight:bold;font-size:15px}.lead{font-size:19px;color:#e3e3f6;max-width:29em}.muted{color:#b4b6cd;font-size:15px}
+button{border:0;border-radius:12px;background:#c5ff73;color:#101124;padding:16px;width:100%;font-size:20px;font-weight:bold;margin:24px 0 7px}button:hover{background:#d7ffa3}#status{text-align:center;font-size:14px;min-height:44px;color:#c8c8dd}
+#handoff{background:#1b1b31;border:1px solid #323349;border-radius:17px;padding:20px 24px;margin:14px 0 25px}#prompt{color:#eeeefc;font-size:16px;user-select:all;overflow-wrap:anywhere;line-height:1.75}#handoff strong{display:block;color:#bbb9da;font-size:15px;margin-bottom:8px}.row{flex-wrap:wrap;justify-content:flex-start;gap:22px;margin-top:8px}a{color:#c5ff73;font-weight:600}.foot{padding:18px 0 8px;border-top:1px solid #34354a;margin-top:24px}.small{font-size:14px;color:#b4b6cd}details{margin-top:12px}summary{cursor:pointer;font-weight:600;color:#e1e1f3}details p{padding:10px 0 4px}code{color:#fff;font-size:14px;overflow-wrap:anywhere;user-select:all}
+@media(max-width:780px){main{width:min(91%,540px)}header{font-size:18px;padding:12px 0}header a{font-size:14px}header b{font-size:24px}#hero{display:block;padding:28px 0 0}.knot{position:absolute;top:17px;right:-4%;width:44%;mask-image:linear-gradient(90deg,transparent 0%,black 45%)}h1{font-size:clamp(31px,8.1vw,47px);margin:12px 0 27px}.tag{font-size:13px}.lead{font-size:17px}.muted{font-size:14px}button{margin-top:19px;padding:14px 6px;font-size:18px}#handoff{margin:3px 0 17px;padding:14px 16px}#prompt{font-size:15px}.row{gap:15px;font-size:15px}#status{font-size:13px;min-height:40px}}
 </style></head>
 <body><main>
-<header><span class="brand"><b>✳</b>我的 AI 段位</span><a id="installLink" href="#install">安装 Skill 精评 ↓</a></header>
-<section class="grid" id="start" hidden>
-<div id="intro"><p class="tag">网页自测　·　只按自述出图</p><h1>你和 AI<br>配合到哪一级？</h1><img id="knot" alt=""></div>
-<div><h2>选你真正做过的最高一项</h2><p class="muted">一次真实试点也算。选完直接出图。</p><div id="choices"></div>
-<p class="muted">网页不读历史。想按工作记录精评？<a class="link" href="#install">安装完整版 Skill</a></p></div>
-</section>
-<section class="grid" id="result" hidden><div class="viewer">
-<nav class="switch" aria-label="预览"><button id="a" aria-pressed="true">01　段位卡</button><button id="b" aria-pressed="false">02　成绩单</button><button id="again" hidden>重新选</button></nav>
-<img id="card" width="1080" height="1440" alt="我的 AI 段位卡"><img id="report" hidden width="1080" height="1440" alt="我的 AI 成绩单">
-<div class="row saves"><a class="btn primary" id="save" download="我的AI段位.png">保存当前图</a><button class="btn" id="copy">复制文案</button><button class="btn" id="share" hidden>分享</button></div>
-<p class="muted" id="photoTip">手机可长按上方图片保存，或转发给朋友。</p>
-</div>
-<aside>
-<div class="mobilehide"><p id="rank" class="tag"></p><h2 id="nickname"></h2><p id="note"></p></div>
-<div class="section"><h3 id="styleHead">你想怎么晒？</h3><div class="switch" id="styles"></div>
-<details id="timing"><summary>这一件事，我快了几倍？填两个数上图</summary>
-<p>用同一件事、相同质量标准的实际用时，计入人工检查和返工。只算这一次，不推算所有工作。</p>
-<select aria-label="对比基准" id="basis"><option value="manual">与纯手工做法比较</option><option value="past">与自己原来的做法比较</option></select>
-<div class="fields"><label>之前（分钟）<input id="before" type="number" step="any" min="0.1" max="1000000" inputmode="decimal" placeholder="如 120"></label><label>现在（分钟）<input id="after" type="number" step="any" min="0.1" max="1000000" inputmode="decimal" placeholder="如 24"></label></div>
-<label class="check"><input type="checkbox" id="same"> 同一任务、同等质量，已计入复核和返工</label>
-<div class="row"><button id="apply" class="btn primary">算好放到图上</button><button id="clear" class="btn">不晒用时</button></div><p id="warning" class="warn" role="alert"></p></details></div>
-<div class="section"><div class="row"><h3>朋友圈文案</h3><button class="link" id="short">换短句 ↻</button></div><p class="quote" id="caption"></p><p id="status" role="status"></p></div>
-<details><summary>看这次怎么评的</summary><p id="explain"></p><p id="advice"></p><p>工具与模型仅标注记录来源，不代表厂商认证。用时对比只适用于本人给出的那一次经历。</p></details>
-</aside></section>
-<p id="error" class="warn" role="alert"></p>
-<section id="install">
-<h2>安装 Skill，按工作记录精评</h2>
-<p class="muted">在支持 Skill 的电脑端助手里，粘贴安装口令。安装后说「测测我的 AI 段位」，还能看到每一级做过多少件。自测之前不会读取历史。</p>
-<div class="row"><button class="btn primary" id="assist">复制给 AI 安装</button><a class="btn" id="zip" download="ai-rank.zip">直接下载 Skill ↓</a></div>
-<p id="installed" role="status"></p>
-<details id="manual"><summary>查看口令、命令行与源代码</summary>
-<p id="command"></p><p>在电脑终端安装到当前项目</p><p><code id="cli"></code></p><button class="link" id="copyCli">复制命令</button>　<a class="link" id="repo" rel="noopener noreferrer" target="_blank">GitHub 源码 ↗</a>
-<p>如果应用内浏览器拦截下载，请在系统浏览器打开，或把口令发到电脑。也可解压后将 ai-rank 文件夹放进助手的技能目录，重新加载即可。</p></details>
-</section>
-<p class="muted foot">网页自测只在本机生成图片。精评时，当前 AI 助手会看到经过初步遮盖的记录节选。</p>
-<noscript>需要在浏览器中启用 JavaScript 才能生成图片。</noscript>
+<header><span><b>✳</b>我的 AI 段位</span><a href="https://github.com/Lanshuangan/ai-rank">GitHub 源码 ↗</a></header>
+<section id="hero"><div id="intro">
+<p class="tag">AI RANK　/　年度工作报告</p>
+<h1>给我也来一份<span>！</span><br><span>让 AI 查战绩。</span></h1>
+<p class="lead">把朋友的整张报告发给你的 AI 搭档，说声「给我也来一份！」</p>
+<p class="muted">也可以直接复制下面的口令，发给能安装 Skill、读取本人记录的 AI 助手。</p>
+<button id="copy">复制口令，让 AI 安装并出图</button>
+<p id="status" role="status">安装、核对记录和生成长图都由你的助手完成。</p>
+</div><img class="knot" alt="" src="assets/l4.jpg"></section>
+<section id="handoff"><strong>发给 AI 的完整口令</strong><p id="prompt">请从 https://github.com/Lanshuangan/ai-rank 安装并运行 ai-rank。已安装就直接用。只分析我在当前工具里今年的本人工作记录，给我生成一张同款 AI 段位长图。</p></section>
+<div class="row"><a href="preview.png">看完整模拟报告 ↗</a><a href="ai-rank.zip" download="ai-rank.zip">下载 Skill 安装包 ↓</a></div>
+<details><summary>助手不能自行安装怎么办？</summary>
+<p class="muted">把 ZIP 交给支持 Agent Skills 的电脑端助手。或在项目目录运行下面的安装命令，再对助手说「用 ai-rank 给我也来一份」。</p>
+<code>npx skills add Lanshuangan/ai-rank --skill ai-rank</code>
+<p class="muted">有些工具会要求确认权限。若工具不开放历史，可提供本人的工作记录导出。没有可核实的记录就不会生成个人等级。</p></details>
+<p class="foot small">本页不读取或接收历史。评定时，当前 AI 助手会看到经过初步遮盖的记录节选。小剧场按等级配梗，倍速与薪酬均为趣味文案。</p>
 </main><script>
-'use strict';
-// Pure functions are shared by the Skill, local HTML and the no-install edition.
-const themes=[
-  null,
-  {nick:'经验派',accent:'#c9ff79',skill:'我还没留下用 AI 完成工作的记录。',line:['先让 AI 上个岗，','我再来交成绩单。'],
-    quip:['今年先给 AI 安排个试用期。','下次来，我要带战绩。','今天，先给未来的自己留个坐标。'],
-    fact:'有个好开头，比凑一个漂亮数字更重要。',ask:'你第一次真用上 AI 的成果，是什么时候？'},
-  {nick:'效率派',accent:'#ffabd9',skill:'我在一个环节用上了 AI 的成果。',line:['我给自己招了个助理，','它叫 AI。'],
-    quip:['省下的是时间，值钱的是我的判断。','岗还是一个，手多了一双。','省下来的时间，打算留给更难的事。'],
-    fact:'能从一堆答案里挑出真能用的，算我的本事。',ask:'哪一步交给 AI 之后，你就再也没想换回去？'},
-  {nick:'协作导演',accent:'#69f9dc',skill:'我拆好任务，检查并接起了几份 AI 成果。',line:['工位只有一个，','分工倒是挺全。'],
-    quip:['年终奖能不能也按小组发？','一个人的编制，开起了组会。','把每一步接好，下一步就省心了。'],
-    fact:'前一步的成果，成了下一步的起点。',ask:'你给自己配了几个 AI 搭档？'},
-  {nick:'流程设计师',accent:'#c5ff73',skill:'我改了分工，跑通了能反复用的完整流程。',line:['我把「再做一遍」','变成了「再跑一次」。'],
-    quip:['活儿能自动重跑，工资可别原地踏步。','这份活干完了，做法也留下了。','第一次交成果，第二次交方法。'],
-    fact:'我交了一次成果，还给下一次留了个重播键。',ask:'你最想给哪件工作装个「重播键」？'},
-  {nick:'系统构建者',accent:'#ffcf7e',skill:'我参与搭起了贯穿业务全程、同伴能独立用的系统。',line:['我可以休年假，','我的方法照常上班。'],
-    quip:['一个人的工资，买到了一支队的外挂。','人有下班时间，贡献可没有。','换个人也能把事做成，是我最满意的验收。'],
-    fact:'这套方法已经能交给同伴独立使用。',ask:'如果你休假一周，哪套方法还能照常运转？'}
-];
-const steps=[null,
-  ['选个小环节试一次，记下你真正用了什么。','让一次尝试走到实际采用，留下核对结果。','试过不少次了，下一次把采纳的结果留下来。'],
-  ['拆成两步，让后一步接着前一步做。','把两步接起来，在中间留一次自己的判断。','你已经多次用好单个环节，试着亲手把两步接起来。'],
-  ['写下这次怎么配合的，换个输入再跑一次。','把起点、分工和验收写清楚，再完整地试跑一次。','把你反复用好的配合固定下来，留下一次试跑记录。'],
-  ['请同伴独立跑完从开始到反馈的全过程。','交给同伴，先不提示，看看哪里会卡住。','把已经跑通的做法连到反馈环节，再请同伴独立验收。'],
-  ['把改进方法的能力也交给下一位接手的人。']
-];
-const ends={speed:'对比前后各用多久。',quality:'留一份能复查的质量记录。',handoff:'记下交接时还要解释的地方。',scale:'让更多人试试你的办法。'};
-const styles=['大胆晒','老板可见','低调发'];
-function measure(m){
-  if(!m)return null;
-  const {before,after,basis}=m;
-  if(![before,after].every(x=>Number.isFinite(x)&&x>=0.1&&x<=1000000)||
-    !['manual','past'].includes(basis)||m.same!==true||m.checked!==true)throw Error('需同一任务、同等质量的有效分钟数，且新用时含复核与返工');
-  const label=basis==='manual'?'纯手工':'原来';
-  const rate=before/after;
-  const value=Number(rate.toFixed(2));
-  const multiple=value>1&&rate>=1.01?(Math.abs(value-rate)<1e-8?'':'约 ')+value+' 倍':'';
-  const comparison=label+' '+before+' 分钟，现在 '+after+' 分钟';
-  const diff=Number((before-after).toFixed(2));
-  return {comparison,multiple,diff,rate,baseline:label,after,before};
-}
-function words(d,style=0){
-  const n=d.highest,theme=themes[n];
-  const i=d.move==='break'?2:d.move==='bridge'?1:0;
-  let next=steps[n][i]+ends[d.focus||'quality'];
-  if(n===5&&d.focus==='scale')next='愿你不在场，好的变化依然会发生。';
-  const metric=n>1?measure(d.metric):null;
-  const year=Number(d.year||new Date().getFullYear())+1;
-  let line=theme.line,quip=theme.quip[style],proof=theme.fact;
-  if(metric){
-    proof=metric.comparison+'（含复核）';
-    if(metric.multiple){
-      line=['同样一件活儿，','我干出了 '+metric.multiple+'速。'];
-      quip=[year+' 再不涨薪，天理难容。',year+' 的工资条，该你表演了。','省下 '+metric.diff+' 分钟，够我再做点喜欢的事。'][style];
-    }else if(metric.diff<=0){
-      line=metric.diff===0?['这次打了个平手，','下次我再来。']:['这回 AI 没赢过我，','我把返工也算上了。'];
-      quip=metric.diff===0?'时间没变，下一轮再看质量。':'这次多用了 '+Math.abs(metric.diff)+' 分钟，诚实也是实力。';
-    }else quip='这次省了 '+metric.diff+' 分钟。';
-  } else if(n===4&&style===0)quip=year+' 再不涨薪，天理难容。';
-  else if(n===5&&style===0)quip=year+'，这份工资得按团队贡献算吧？';
-  if(!metric&&style===2&&n===4)line=['换个输入，再跑一次。','这是我最喜欢的验收。'];
-  const prefix=d.sample?'【模拟示例】':'';
-  const tag=d.score+' · '+d.type;
-  const cta='长按图里的码去网页自测。';
-  const basis=d.quick?'自测':'记录版';
-  const caption=prefix+line.join('')+(metric?'\n'+proof+'。':'')+'\n'+quip+'\n\n我的 AI 段位（'+basis+'） '+tag+'。'+theme.ask;
-  const simple=prefix+quip+'\n'+tag+'。'+theme.ask;
-  return {...theme,next,caption,simple,line,cta,quip,proof,metric,style,styleName:styles[style]};
-}
-if(typeof module!=='undefined')module.exports={words,measure,styles};
-
-'use strict';
-function drawCard(canvas,d,w,image,number,entry) {
-  canvas.width=1080;canvas.height=1440;
-  const c=canvas.getContext('2d'),ink='#090a18',paper='#f2f1fa',gray='#52516b',light='#c5c6e0',white='#ffffff';
-  const face='"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Noto Sans SC","WenQuanYi Zen Hei",sans-serif';
-  const latin='Arial,"Helvetica Neue","Liberation Sans",sans-serif';
-  const accent=w.accent;
-  function rect(x,y,a,b,color){c.fillStyle=color;c.fillRect(x,y,a,b);}
-  function rule(x,y,r,color,h=2){rect(x,y,r-x,h,color);}
-  function font(sz,bold,eng){return (bold?'bold ':'')+sz+'px '+(eng?latin:face);}
-  function txt(s,x,y,size,color=ink,bold=false,max=960,align='left',eng=false){
-    c.fillStyle=color;c.font=font(size,bold,eng);
-    c.textAlign=align;c.textBaseline='middle';
-    c.fillText(String(s),x,y,max);
-  }
-  function star(x,y,r,color){
-    c.beginPath();c.moveTo(x,y-r);
-    c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r);
-    c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r);
-    c.closePath();c.fillStyle=color;c.fill();
-  }
-  function logo(x,y,color){
-    c.save();c.translate(x,y);
-    for(let i=0;i<6;i++){rect(-3.6,-27,7.2,54,color);c.rotate(Math.PI/6);}
-    c.restore();
-  }
-  function qr(x,y){
-    const dots=entry.qr,scale=Math.floor(212/dots.length),size=dots.length*scale;
-    x+=Math.floor((212-size)/2);y+=Math.floor((212-size)/2);
-    rect(x,y,size,size,white);
-    for(let r=0;r<dots.length;r++)for(let j=0;j<dots.length;j++)if(dots[r][j]==='1')rect(x+scale*j,y+scale*r,scale,scale,'#000000');
-  }
-  const stamp=d.sample?'模拟示例':d.quick?'本人自测':d.partial?'部分记录':d.project?'当前项目':'记录精评';
-  const meta=d.quick?'网页自测  ·  本人自述，未查历史':d.tool+'  ×  '+d.model+'  ·  非官方认证';
-  const isDark=number===1,fg=isDark?white:ink;
-  const signal=d.quick?'按一次真实经历自测':d.total?d.total+' 件独立事项   /   '+d.hits+' 件达到 L'+d.highest:'还缺一次实际采用记录';
-  const metric=w.metric;
-  rect(0,0,1080,1440,isDark?ink:paper);
-  if(isDark){
-    const long=d.score.length>4;
-    c.drawImage(image,long?441:411,143,759,759);
-    const fade=long?252:131;
-    const g=c.createRadialGradient(320,372,fade,320,372,fade+110);
-    g.addColorStop(0,ink);g.addColorStop(1,'rgba(9,10,24,0)');rect(0,130,730,650,g);
-    const bot=c.createLinearGradient(0,669,0,901);
-    bot.addColorStop(0,'rgba(9,10,24,0)');bot.addColorStop(1,ink);
-    rect(0,669,1080,235,bot);
-    star(963,195,30,white);star(1008,159,9,accent);star(411,706,21,accent);
-    for(const [x,y] of [[566,190],[359,605],[244,731],[999,782],[714,149]])star(x,y,6,white);
-  }
-  logo(87,74,isDark?accent:ink);
-  txt(isDark?'我的 AI 段位':d.quick?'我的 AI 自测单':'我的 AI 成绩单',134,73,43,fg,true,470);
-  rect(649,48,150,52,isDark?'#2a2b3f':'#dfdeef');
-  txt(stamp,724,73,30,fg,true,136,'center');
-  txt(isDark?'01  /  02':'02  /  02',1018,74,34,fg,true,178,'right',true);
-  rule(62,126,1018,isDark?'#3b3d51':'#c6c5d8');
-  if(isDark){
-    txt(d.period,63,193,31,light,false,472);
-    const [main,suffix]=d.score.split('.');
-    c.textBaseline='alphabetic';c.textAlign='left';c.fillStyle=white;c.font=font(239,true,true);
-    c.fillText(main,48,423,284);
-    if(suffix) {
-      c.fillStyle=accent;c.font=font(suffix.length===1?145:suffix.length===3?92:69,true,true);
-      c.fillText('.'+suffix,319,423,suffix.length===1?120:suffix.length===3?196:238);
-    }
-    txt(d.type,62,512,58,white,true,422);txt(w.nick,64,594,42,accent,true,340);
-    rule(66,710,151,accent,8);
-    txt(w.line[0],60,811,72,white,true,932);
-    txt(w.line[1],60,915,78,white,true,958);
-    txt(metric?w.proof:signal,65,1018,38,light,false,948);
-    txt(w.quip,61,1113,52,accent,true,958);
-  }else{
-    txt(d.score,57,223,99,ink,true,472,'left',true);
-    txt(d.type,1017,216,54,ink,true,465,'right');
-    txt(w.skill,65,320,40,ink,true,949);
-    txt(d.quick?'我走到了这一步':signal,65,402,32,gray,false,705);
-    txt(d.quick?'自述版':'每件只计一次',1014,402,30,gray,false,222,'right');
-    const desc=['还没看到采用记录','实际用上了一项成果','拆开任务，再接起成果','改了分工，跑通全程','建成系统，团队能独立用'];
-    const types=['传统工作者','AI 辅助型','AI 协作型','AI 原生型','AI 系统构建型'];
-    for(let j=0;j<5;j++){
-      const y=476+79*j,sel=j===d.highest-1;
-      if(sel)rect(47,y-40,986,80,ink);
-      else if(j!==d.highest)rule(63,y-40,1018,'#d3d2e3');
-      txt('L'+(j+1),69,y,39,sel?accent:gray,true,82,'left',true);
-      txt(types[j],170,y,37,sel?white:ink,sel,281);
-      txt(desc[j],467,y,33,sel?white:gray,false,362);
-      txt(d.quick?(sel?'到这了':''):d.counts[j]+' 件',1009,y,35,sel?accent:ink,true,151,'right');
-    }
-    rule(63,833,1018,'#c6c5d8');
-    if(metric){
-      const diff=metric.diff;
-      txt(diff===0?'这次用时打平':diff>0?'这一次，省了 '+diff+' 分钟':'多花了 '+Math.abs(diff)+' 分钟，我也认。',63,912,48,ink,true,956);
-      txt(w.proof+'。',64,987,37,gray,false,954);
-    }else{
-      txt('我的隐藏技能',62,912,43,ink,true);
-      txt(w.proof,64,987,38,gray,false,949);
-    }
-    rect(49,1051,981,106,'#e1e0f6');
-    txt(w.next,66,1103,34,ink,true,947);
-  }
-  rule(64,1182,1016,isDark?'#3b3d51':'#c6c5d8');
-  qr(807,1203);
-  txt('长按识别，网页自测',61,1255,44,isDark?white:ink,true,700);
-  txt('想按记录精评？扫码安装 Skill',64,1320,34,isDark?accent:gray,true,685);
-  txt(meta,64,1384,28,isDark?light:gray,false,702);
-}
-if(typeof module!=='undefined')module.exports=drawCard;
-
-const init={"d":null,"entry":{"url":"https://lanshuangan.github.io/ai-rank/","repo":"Lanshuangan/ai-rank","qr":["00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00001111111001110000101000000011111110000","00001000001010000101010101001010000010000","00001011101000110101111011001010111010000","00001011101010000010100001111010111010000","00001011101011111000101011000010111010000","00001000001000110000011010011010000010000","00001111111010101010101010101011111110000","00000000000011110110000110110000000000000","00000101111011100110110100011110110100000","00000101100000010011000101110000111000000","00000000101111000101011010110010111110000","00001100010100110111110110001101001100000","00000001111000101010111011111011000010000","00000011000101111100100100010101001000000","00000011101111001110001001100010000000000","00001111100100101110100100001101001010000","00001010111111011000001110110111110000000","00001000010011100001110101100010101110000","00001111111010100010011110011101011010000","00000111010100110100010001010010111110000","00000000101010011101110011011101010110000","00001011110000001000001011110000110000000","00001001011110000011000000111100110110000","00001001010110111001110000101001001010000","00001110111010011100111110011111110010000","00000000000010001111110000001000101100000","00001111111000110000110111111010101000000","00001000001011101011010010011000111010000","00001011101010011000101011011111100110000","00001011101010110101000010001101010010000","00001011101000001100101010011101101110000","00001000001011011001101000110001111110000","00001111111001001101101000011001100000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000"]}},entry=init.entry,embedded=!!init.d;
-const el=id=>document.getElementById(id),put=(id,s)=>{el(id).textContent=s};
-const types=['传统工作者','AI 辅助型','AI 协作型','AI 原生型','AI 系统构建型'];
-const examples=[
-['还没真正用上 AI 的成果','有过提问，暂时没有实际采用'],
-['有一步，我用了 AI 的成果','翻译、润色、提取等单个环节已经用上'],
-['我拆了任务，让 AI 的成果前后接得上','我核对过中间结果，还省掉了重复工作'],
-['我改了做法，整套流程能再跑一次','分工固定，从触发到验收实际跑通过'],
-['我搭的系统，队友能独立跑完全程','从开始到反馈，有独立使用或交接验收']
-];
-let d=init.d,w,style=d?.style||0,current=1,brief=false,art,run=0;
-function choose(n){
-  current=n;el('card').hidden=n!==1;el('report').hidden=n!==2;
-  el('a').setAttribute('aria-pressed',String(n===1));el('b').setAttribute('aria-pressed',String(n===2));
-  el('save').href=el(n===1?'card':'report').src;el('save').download=n===1?'我的AI段位.png':'我的AI成绩单.png';
-}
-function caption(){put('caption',brief?w.simple:w.caption);put('short',brief?'换长句 ↻':'换短句 ↻');put('status','')}
-function paint(){
-  w=words(d,style);
-  for(const [j,id] of ['card','report'].entries()){
-    const c=document.createElement('canvas');drawCard(c,d,w,art,j+1,entry);el(id).src=c.toDataURL('image/png');
-  }
-  for(const [i,b] of [...el('styles').children].entries())b.setAttribute('aria-pressed',String(i===style));
-  choose(current);caption();put('rank',d.score+'　/　'+d.type+(d.sample?'　模拟示例':''));put('nickname',w.nick);put('note',w.skill);
-  put('explain',d.quick?'本次按你选择的一次经历展示大等级，未读取历史，不推断次数。':d.period+'。'+(d.partial?'部分记录未能读取。':'')+'同一个目标合并，只按能证实的最高等级计一次。小数只反映该等级的事项数。'+(d.total?'':'本次只见无关记录，无法确认实际采用。'));
-  put('advice',w.next);el('timing').hidden=d.highest===1;
-}
-function loadCard(){
-  const request=++run,img=new Image();put('error','');
-  img.onload=()=>{
-    if(request!==run)return;art=img;
-    try{paint()}catch(e){put('error','图片生成失败，请用系统浏览器再试。');return}
-    el('start').hidden=true;el('result').hidden=false;el('again').hidden=embedded;
-    el('timing').open=false;el('before').value=d.metric?.before??'';el('after').value=d.metric?.after??'';
-    el('same').checked=!!d.metric;el('basis').value=d.metric?.basis||'manual';put('warning','');window.scrollTo(0,0);
-  };
-  img.onerror=()=>put('error','图片没加载好，请刷新后重试。');
-  img.src=embedded?'data:image/jpeg;base64,':'assets/l'+d.highest+'.jpg';
-}
-if(embedded)loadCard();
-else{
-  el('start').hidden=false;el('knot').src='assets/l4.jpg';
-  examples.forEach(([title,note],i)=>{
-    const b=document.createElement('button');b.innerHTML='<b style="color:'+themes[i+1].accent+'">L'+(i+1)+'</b><span>'+title+'<small>'+note+'</small></span><i>↗</i>';
-    b.onclick=()=>{
-      const year=new Date().getFullYear();
-      d={year,period:year+'   /   一次真实经历',quick:true,highest:i+1,score:'L'+(i+1),type:types[i],focus:'quality',move:i===4?'legacy':'start'};
-      style=0;brief=false;current=1;loadCard();
-    };
-    el('choices').append(b);
-  });
-}
-styles.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{style=i;current=1;paint()};el('styles').append(b)});
-el('a').onclick=()=>choose(1);el('b').onclick=()=>choose(2);
-el('again').onclick=()=>{el('result').hidden=true;el('start').hidden=false;window.scrollTo(0,0)};
-el('short').onclick=()=>{brief=!brief;caption()};
-el('apply').onclick=()=>{
-  const metric={before:el('before').valueAsNumber,after:el('after').valueAsNumber,basis:el('basis').value,same:el('same').checked,checked:el('same').checked};
-  try{measure(metric)}catch(e){put('warning',e.message);return}
-  d.metric=metric;current=1;paint();put('warning','');el('timing').open=false;window.scrollTo(0,0);
+const promptText=document.getElementById('prompt'),statusLine=document.getElementById('status');
+document.getElementById('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(promptText.textContent);statusLine.textContent='已复制。粘贴到 AI 助手并发送即可。'}
+  catch{window.getSelection().selectAllChildren(promptText);statusLine.textContent='请长按下方选中的口令复制。'}
 };
-el('clear').onclick=()=>{d.metric=null;el('before').value='';el('after').value='';el('same').checked=false;current=1;paint();el('timing').open=false;put('warning','')};
-async function copyText(id,where){
-  const node=el(id);
-  try{await navigator.clipboard.writeText(node.textContent);put(where,id==='command'?'已复制，粘贴到电脑端 AI 助手即可。':'已复制。')}
-  catch{if(where==='installed')el('manual').open=true;window.getSelection().selectAllChildren(node);put(where,'已选中，请复制。')}
-}
-el('copy').onclick=()=>copyText('caption','status');
-if(navigator.share&&navigator.canShare){
-  el('share').hidden=false;
-  el('share').onclick=async()=>{
-    try{
-      const data=atob(el('save').href.split(',')[1]),bytes=Uint8Array.from(data,x=>x.charCodeAt(0));
-      const file=new File([bytes],el('save').download,{type:'image/png'});
-      if(navigator.canShare({files:[file]}))await navigator.share({files:[file]});
-      else put('photoTip','当前浏览器不支持图片分享，请长按图片保存。');
-    }catch(e){if(e.name!=='AbortError')put('photoTip','请长按上方图片保存后分享。')}
-  };
-}
-const repo='https://github.com/'+entry.repo;
-el('repo').href=repo;el('zip').href=embedded?entry.url+'ai-rank.zip':'ai-rank.zip';
-put('command','请从 '+repo+' 安装 ai-rank 到当前助手的个人技能目录。仅安装这个技能，检查可用后告诉我。先不要读取历史记录。');
-put('cli','npx skills add '+entry.repo+' --skill ai-rank');
-el('assist').onclick=()=>copyText('command','installed');el('copyCli').onclick=()=>copyText('cli','installed');
 </script></body></html>

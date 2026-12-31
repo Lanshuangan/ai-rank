@@ -10,7 +10,7 @@
 | 只取通用安装包 | `node "R" pack "ai-rank.zip"` |
 | 当前工具评估 | `node "R" start codex` |
 | 仅本人当前项目、指定年份 | `node "R" start codex --year 2026 --project` |
-| 本人提供的文件 | `node "R" start file "本人记录.jsonl"`，可加 `--year YYYY`。模拟材料另加 `--sample`，样例标记会保留在图片和文案中。 |
+| 本人提供的文件 | `node "R" start file "本人记录.jsonl"`，可加 `--year YYYY`。模拟材料另加 `--sample`，样例标记会保留在完整长图中。 |
 
 当前工具请换为对应代号。原生适配器只读下列已知格式。根路径由相应环境变量或用户主目录决定，不扩大搜索范围。
 
@@ -51,18 +51,9 @@ UTF-8 的 JSON 数组或每行一个对象的 JSONL。按时间顺序，保留�
 
 若记录中出现内部模型或部署名称，给 report 的 JSON 增加 `"hideModel":true` 或 `"hideTool":true`。落款优先选证据锚点的来源。锚点缺失时，只有同一事项同一会话中来源明确且唯一时才补齐。仍缺失就标为未记录。
 
-## 效率对比与分享语气
+## 生成与交付
 
-默认 style 为 0（大胆晒），另有 1（老板可见）、2（低调发）。仅在代表事项中有实测对比时，给 report 传入例如
-
-```json
-{"anchor":"a2","focus":"speed","style":0,"metric":{"at":4,"before":120,"after":24,"basis":"manual","same":true,"checked":true}}
-```
-
-at 为对应的本人证据轮次。before、after 均为分钟。manual 表示纯手工，past 表示本人的旧做法。same 表示同任务、同等质量，checked 表示新用时包含检查和返工。两者必须能核实。示例数字不可默认套用。倍速是基准用时除以现在用时，最多显示两位小数。新做法更慢就展示多付出的时间。完全没有对照数据时省略 metric，照常完成。
-
-## 保存与分享
-
-- 有 `@napi-rs/canvas` 及中文字体时自动输出两张 1080 × 1440 PNG。若当前工具内置此模块，可为本次命令将 NODE_PATH 指向工具自带 node_modules。例如 Windows Codex 可从 `~/.cache/codex-runtimes/codex-primary-runtime/selected-framework` 指向的已安装受信任运行时中找到 `dependencies/node/node_modules`。不必额外安装。
-- HTML 内置画布、文字和本人的等级图形，离线可换语气、填写或隐藏单次用时、切换双图、保存原图、复制文案。浏览器需支持 JavaScript 和中文字体。发一张图即可，图中二维码直接进入 [网页自测页](https://lanshuangan.github.io/ai-rank/)，那里也能复制安装口令或下载 ZIP。页面不接收个人历史，安装下载需要联网。HTML 含分数、对比用时和来源，不含原始历史和索引。只想隐藏用时就分享处理后的 PNG。
-- 收到 ZIP 后，解压并将包含 SKILL.md 的 ai-rank 文件夹放入支持此格式的工具的技能目录，或请助手安装。Codex 用户可用 ~/.codex/skills/ai-rank，重新加载技能后输入「测测我的 AI 段位」或 `$ai-rank`。
+- report 只需要证据编号与目标侧重。不接收用户填写的分数、工时或段子。按最后核对的最高级自动匹配工资条小剧场。5 倍、10 倍和 2027 年的情节都是固定笑点，不是实测或人事信息。
+- 有 `@napi-rs/canvas` 及中文字体时自动输出一张 1080 × 3240 的 `我的AI段位.png`。若当前工具内置此模块，可为本次命令将 NODE_PATH 指向工具自带 node_modules。
+- 配套 HTML 仅呈现同一张长图，离线可下拉、保存、复制同款口令。找不到原生画布时，浏览器在本地绘图。HTML 不包含原始历史和索引。只给用户一份完整报告，PNG 可用时优先发 PNG。
+- 邀请区已经嵌入长图。朋友把图发给能安装 Skill 的 AI 助手，再说「给我也来一份！」。看不清图片时可扫码复制完整口令，要求助手从 https://github.com/Lanshuangan/ai-rank 安装后直接分析本人记录。若当前助手权限不足，再告知本人具体缺少的授权或所需导出。

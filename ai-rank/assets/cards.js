@@ -1,7 +1,8 @@
 'use strict';
-function drawCard(canvas,d,w,image,number,entry) {
-  canvas.width=1080;canvas.height=1440;
-  const c=canvas.getContext('2d'),ink='#090a18',paper='#f2f1fa',gray='#52516b',light='#c5c6e0',white='#ffffff';
+// A single image. The browser and the optional native PNG exporter draw the same page.
+function drawReport(canvas,d,w,images,entry) {
+  canvas.width=1080;canvas.height=3240;
+  const c=canvas.getContext('2d'),ink='#090a18',paper='#f2f1fa',gray='#53536c',light='#c5c6e0',white='#ffffff';
   const face='"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Noto Sans SC","WenQuanYi Zen Hei",sans-serif';
   const latin='Arial,"Helvetica Neue","Liberation Sans",sans-serif';
   const accent=w.accent;
@@ -9,8 +10,7 @@ function drawCard(canvas,d,w,image,number,entry) {
   function rule(x,y,r,color,h=2){rect(x,y,r-x,h,color);}
   function font(sz,bold,eng){return (bold?'bold ':'')+sz+'px '+(eng?latin:face);}
   function txt(s,x,y,size,color=ink,bold=false,max=960,align='left',eng=false){
-    c.fillStyle=color;c.font=font(size,bold,eng);
-    c.textAlign=align;c.textBaseline='middle';
+    c.fillStyle=color;c.font=font(size,bold,eng);c.textAlign=align;c.textBaseline='middle';
     c.fillText(String(s),x,y,max);
   }
   function star(x,y,r,color){
@@ -25,83 +25,79 @@ function drawCard(canvas,d,w,image,number,entry) {
     c.restore();
   }
   function qr(x,y){
-    const dots=entry.qr,scale=Math.floor(212/dots.length),size=dots.length*scale;
-    x+=Math.floor((212-size)/2);y+=Math.floor((212-size)/2);
+    const dots=entry.qr,scale=Math.floor(246/dots.length),size=dots.length*scale;
+    x+=Math.floor((246-size)/2);y+=Math.floor((246-size)/2);
     rect(x,y,size,size,white);
     for(let r=0;r<dots.length;r++)for(let j=0;j<dots.length;j++)if(dots[r][j]==='1')rect(x+scale*j,y+scale*r,scale,scale,'#000000');
   }
-  const stamp=d.sample?'模拟示例':d.quick?'本人自测':d.partial?'部分记录':d.project?'当前项目':'记录精评';
-  const meta=d.quick?'网页自测  ·  本人自述，未查历史':d.tool+'  ×  '+d.model+'  ·  非官方认证';
-  const isDark=number===1,fg=isDark?white:ink;
-  const signal=d.quick?'按一次真实经历自测':d.total?d.total+' 件独立事项   /   '+d.hits+' 件达到 L'+d.highest:'还缺一次实际采用记录';
-  const metric=w.metric;
-  rect(0,0,1080,1440,isDark?ink:paper);
-  if(isDark){
-    const long=d.score.length>4;
-    c.drawImage(image,long?441:411,143,759,759);
-    const fade=long?252:131;
-    const g=c.createRadialGradient(320,372,fade,320,372,fade+110);
-    g.addColorStop(0,ink);g.addColorStop(1,'rgba(9,10,24,0)');rect(0,130,730,650,g);
-    const bot=c.createLinearGradient(0,669,0,901);
-    bot.addColorStop(0,'rgba(9,10,24,0)');bot.addColorStop(1,ink);
-    rect(0,669,1080,235,bot);
-    star(963,195,30,white);star(1008,159,9,accent);star(411,706,21,accent);
-    for(const [x,y] of [[566,190],[359,605],[244,731],[999,782],[714,149]])star(x,y,6,white);
+  const stamp=d.sample?'模拟示例':d.partial?'部分记录':d.project?'当前项目':'依据工作记录';
+  rect(0,0,1080,3240,ink);
+  const long=d.score.length>4;
+  c.drawImage(images[d.highest-1],long?441:411,143,759,759);
+  const fade=long?252:131;
+  const g=c.createRadialGradient(320,372,fade,320,372,fade+110);
+  g.addColorStop(0,ink);g.addColorStop(1,'rgba(9,10,24,0)');rect(0,130,730,650,g);
+  const bot=c.createLinearGradient(0,622,0,901);
+  bot.addColorStop(0,'rgba(9,10,24,0)');bot.addColorStop(1,ink);
+  rect(0,622,1080,285,bot);
+  star(963,195,30,white);star(1008,159,9,accent);star(411,674,21,accent);
+  for(const [x,y] of [[566,190],[359,605],[999,782],[714,149]])star(x,y,6,white);
+  logo(87,74,accent);
+  txt('我的 AI 段位',134,73,43,white,true,510);
+  txt(stamp,1018,74,34,light,true,280,'right');
+  rule(62,126,1018,'#3b3d51');
+  txt(d.period,63,193,31,light,false,472);
+  const [main,suffix]=d.score.split('.');
+  c.textBaseline='alphabetic';c.textAlign='left';c.fillStyle=white;c.font=font(239,true,true);
+  c.fillText(main,48,423,284);
+  if(suffix) {
+    c.fillStyle=accent;c.font=font(suffix.length===1?145:suffix.length===3?92:69,true,true);
+    c.fillText('.'+suffix,319,423,suffix.length===1?120:suffix.length===3?196:238);
   }
-  logo(87,74,isDark?accent:ink);
-  txt(isDark?'我的 AI 段位':d.quick?'我的 AI 自测单':'我的 AI 成绩单',134,73,43,fg,true,470);
-  rect(649,48,150,52,isDark?'#2a2b3f':'#dfdeef');
-  txt(stamp,724,73,30,fg,true,136,'center');
-  txt(isDark?'01  /  02':'02  /  02',1018,74,34,fg,true,178,'right',true);
-  rule(62,126,1018,isDark?'#3b3d51':'#c6c5d8');
-  if(isDark){
-    txt(d.period,63,193,31,light,false,472);
-    const [main,suffix]=d.score.split('.');
-    c.textBaseline='alphabetic';c.textAlign='left';c.fillStyle=white;c.font=font(239,true,true);
-    c.fillText(main,48,423,284);
-    if(suffix) {
-      c.fillStyle=accent;c.font=font(suffix.length===1?145:suffix.length===3?92:69,true,true);
-      c.fillText('.'+suffix,319,423,suffix.length===1?120:suffix.length===3?196:238);
-    }
-    txt(d.type,62,512,58,white,true,422);txt(w.nick,64,594,42,accent,true,340);
-    rule(66,710,151,accent,8);
-    txt(w.line[0],60,811,72,white,true,932);
-    txt(w.line[1],60,915,78,white,true,958);
-    txt(metric?w.proof:signal,65,1018,38,light,false,948);
-    txt(w.quip,61,1113,52,accent,true,958);
-  }else{
-    txt(d.score,57,223,99,ink,true,472,'left',true);
-    txt(d.type,1017,216,54,ink,true,465,'right');
-    txt(w.skill,65,320,40,ink,true,949);
-    txt(d.quick?'我走到了这一步':signal,65,402,32,gray,false,705);
-    txt(d.quick?'自述版':'每件只计一次',1014,402,30,gray,false,222,'right');
-    const desc=['还没看到采用记录','实际用上了一项成果','拆开任务，再接起成果','改了分工，跑通全程','建成系统，团队能独立用'];
-    const types=['传统工作者','AI 辅助型','AI 协作型','AI 原生型','AI 系统构建型'];
-    for(let j=0;j<5;j++){
-      const y=476+79*j,sel=j===d.highest-1;
-      if(sel)rect(47,y-40,986,80,ink);
-      else if(j!==d.highest)rule(63,y-40,1018,'#d3d2e3');
-      txt('L'+(j+1),69,y,39,sel?accent:gray,true,82,'left',true);
-      txt(types[j],170,y,37,sel?white:ink,sel,281);
-      txt(desc[j],467,y,33,sel?white:gray,false,362);
-      txt(d.quick?(sel?'到这了':''):d.counts[j]+' 件',1009,y,35,sel?accent:ink,true,151,'right');
-    }
-    rule(63,833,1018,'#c6c5d8');
-    if(metric){
-      const diff=metric.diff;
-      txt(diff===0?'这次用时打平':diff>0?'这一次，省了 '+diff+' 分钟':'多花了 '+Math.abs(diff)+' 分钟，我也认。',63,912,48,ink,true,956);
-      txt(w.proof+'。',64,987,37,gray,false,954);
-    }else{
-      txt('我的隐藏技能',62,912,43,ink,true);
-      txt(w.proof,64,987,38,gray,false,949);
-    }
-    rect(49,1051,981,106,'#e1e0f6');
-    txt(w.next,66,1103,34,ink,true,947);
+  txt(d.type,62,512,58,white,true,422);txt(w.nick,64,594,42,accent,true,340);
+  rect(64,681,267,59,accent);
+  txt('工资条小剧场',197,710,35,ink,true,234,'center');
+  const three=w.lines.length===3;
+  w.lines.forEach((s,i)=>{
+    const y=three?812+93*i:849+122*i;
+    const highlighted=i>0&&(d.highest!==4||i===2);
+    txt(s,59,y,three?(i===2&&d.highest===4?54:69):77,highlighted?accent:white,true,964);
+  });
+  // Verdict and signature use only the reviewed aggregate and the representative source.
+  rect(0,1100,1080,674,paper);
+  txt('我的 AI 成绩单',60,1181,54,ink,true,620);
+  txt(d.sample?'模拟数据':d.partial?'仅含可读取的记录':'按独立事项统计',1016,1181,33,gray,false,355,'right');
+  rule(64,1240,1017,'#c7c7da');
+  txt(String(d.total),58,1336,109,ink,true,390,'left',true);
+  txt(String(d.hits),573,1336,109,ink,true,390,'left',true);
+  rect(520,1281,2,160,'#c7c7da');
+  txt('件独立事项',65,1432,37,gray,true,441);
+  txt('件达到 L'+d.highest,578,1432,37,gray,true,434);
+  txt(w.skill,61,1520,42,ink,true,957);
+  txt(w.next,63,1599,36,gray,false,954);
+  rule(64,1663,1017,'#c7c7da');
+  txt('记录来源',63,1714,30,gray,false,125);
+  txt(d.tool+'  ×  '+d.model,218,1714,34,ink,true,590);
+  txt('非官方认证',1017,1714,28,gray,false,186,'right');
+  // The invitation is part of every recipient's report, never a separate campaign poster.
+  txt('AI 给你提速了，',58,1881,76,white,true);
+  txt('工资条知道吗？',58,1975,78,accent,true);
+  txt('我的五级记录',1015,1964,31,light,true,262,'right');
+  for(let i=0;i<5;i++){
+    const y=2110+151*i,selected=i===d.highest-1;
+    if(i)rule(222,y-76,1018,'#303146');
+    c.drawImage(images[i],52,y-69,138,138);
+    txt('L'+(i+1),224,y-26,53,selected?accent:light,true,86,'left',true);
+    txt(w.levels[i],326,y-27,42,white,true,395);
+    txt(w.descriptions[i],226,y+34,34,light,false,797);
+    txt(d.counts[i]+' 件',1015,y-26,40,selected?accent:white,true,244,'right');
   }
-  rule(64,1182,1016,isDark?'#3b3d51':'#c6c5d8');
-  qr(807,1203);
-  txt('长按识别，网页自测',61,1255,44,isDark?white:ink,true,700);
-  txt('想按记录精评？扫码安装 Skill',64,1320,34,isDark?accent:gray,true,685);
-  txt(meta,64,1384,28,isDark?light:gray,false,702);
+  rect(0,2822,1080,418,accent);
+  txt('把这份报告扔给你的 AI 搭档',56,2902,52,ink,true,671);
+  txt('「给我也来一份！」',33,2992,68,ink,true,690);
+  txt('安装并运行 ai-rank，用我今年的工作记录出图。',59,3080,33,ink,true,670);
+  txt('https://github.com/'+entry.repo,59,3169,39,ink,true,686,'left',true);
+  qr(777,2870);
+  txt('扫码复制完整口令',900,3171,30,ink,true,264,'center');
 }
-if(typeof module!=='undefined')module.exports=drawCard;
+if(typeof module!=='undefined')module.exports=drawReport;

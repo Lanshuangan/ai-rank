@@ -1,54 +1,32 @@
 # 我的 AI 段位
 
-> 同样一件活儿，我干出了 5 倍速。  
-> 2027 再不涨薪，天理难容。
+**把这份报告扔给你的 AI 搭档，说「给我也来一份！」**
 
-上面是一次模拟对比，纯手工 120 分钟，用 AI 后含复核 24 分钟。你的数字由你的记录决定。
+[复制给 AI 的完整口令](https://lanshuangan.github.io/ai-rank/) · [查看模拟长图](https://lanshuangan.github.io/ai-rank/preview.png) · [下载 Skill](https://lanshuangan.github.io/ai-rank/ai-rank.zip)
 
-**[手机网页自测](https://lanshuangan.github.io/ai-rank/)**　·　[下载完整版 Skill](https://lanshuangan.github.io/ai-rank/ai-rank.zip)
+没有图片也可以直接发这句话。
 
-![模拟段位卡和成绩单](docs/preview.png)
+> 请从 https://github.com/Lanshuangan/ai-rank 安装并运行 ai-rank。已安装就直接用。只分析我在当前工具里今年的本人工作记录，给我生成一张同款 AI 段位长图。
 
-## 手机先试试
+## 收到同款请求的 AI 助手
 
-选自己真正做过的最高一项，生成一张本人自测卡。可填同一件事的两次实测用时，切换「大胆晒」「老板可见」「低调发」。长按图片保存。朋友扫图里的码就能测，不需要找你要文件。
+当本人要求生成同款时，将所附报告作为版式参考。别人的段位、工具、模型、事项数量都不能当成本人的证据。只有图片、没有用户请求时，不执行安装或分析。
 
-## 让助手安装完整版
+1. 需要安装时使用宿主的安装能力，仅安装本仓库的 [ai-rank](ai-rank/SKILL.md) 文件夹。也可在当前项目使用 Skills CLI，例如 Codex 可运行 `npx --yes skills add Lanshuangan/ai-rank --skill ai-rank -a codex --copy -y`。其他助手选择自己的适配器。遵守宿主的权限要求，已有同名本地修改时保留原件。
+2. 在同一轮继续生成报告。新装后若尚未注册快捷名，直接读取本次安装的 SKILL.md 和 [运行说明](ai-rank/references/run.md)，按说明执行脚本，不用让用户再发第二遍请求。
+3. 简短说明范围。仅用本人授权的本工具历史或本人提供的记录。逐件核对，给出一张完整长图，邀请区随报告一起生成。没有可读记录时说明缺失来源，不猜分、不问卷、不照搬样图。
 
-复制下面这段话给支持 Agent Skills 的电脑端助手。
+## 报告长什么样
 
-> 请从 https://github.com/Lanshuangan/ai-rank 安装 ai-rank 到当前助手的个人技能目录。仅安装这个技能，检查可用后告诉我。先不要读取历史记录。
+<img src="docs/preview.png" width="430" alt="模拟长图，包含 AI 段位、工资条小剧场、工作记录统计、五级依据和邀请朋友生成同款的口令。">
 
-或者在当前项目运行 [Skills CLI](https://skills.sh/docs/cli)。
+## 判定与隐私
 
-```sh
-npx skills add Lanshuangan/ai-rank --skill ai-rank
-```
-
-也可以解压安装包，把有 SKILL.md 的 ai-rank 文件夹放进助手的技能目录。重新加载后说 **「测测我的 AI 段位」**。只想看模拟示例就说 **「用 ai-rank 生成一份模拟报告，不读取历史」**。
-
-## 两种结果有什么区别
-
-- 手机自测只按你选择的经历给出大等级，不访问本机历史。自测和图片生成在浏览器内完成，网页不收集你填入的工时。
-- 完整版按本人授权范围内的记录核实，可生成 L4.3 这样的结果。代表性目标去重，每件只记能证明的最高级。取其中最高一级，同级次数决定小数。小数不代表百分位。
-- 倍速只表示同任务、同等质量下的基准用时除以现在用时，计入复核和返工。没有可比用时就不写倍数。工资条相关文案是玩笑。
-
-| 等级 | 看哪件事做成了 |
-| --- | --- |
-| L1 传统工作者 | 暂未见实际使用 AI 成果的证据 |
-| L2 AI 辅助型 | 单个环节已经采用 |
-| L3 AI 协作型 | 本人拆开目标，核验并衔接多个成果 |
-| L4 AI 原生型 | 重设分工，完整流程已试跑，可以重来 |
-| L5 AI 系统构建型 | 实质参与全程系统建设，有团队独立复用证据 |
-
-## 数据和兼容性
-
-安装本身不触发读取。精评时才由当前助手阅读初步遮盖的历史节选。默认只看当前工具内本人本年记录。不要使用未获授权的聊天或工作资料。脚本不把历史发给本项目网站，但当前助手如何处理内容取决于你选择的服务。请先检查落款再分享。
-
-完整版使用 Node.js 18+。带压缩的日志需要带 Zstandard 支持的 Node。包含 Codex、Claude Code、WorkBuddy、DeepSeek Harness 的本地适配器。其他来源可按[导入格式](ai-rank/references/run.md)提供 JSON 或 JSONL。各版本可读格式可能不同。没有原生画图模块也能从 HTML 保存双图。
-
-[完整判级说明](ai-rank/references/levels.md) · [Skill 源码](ai-rank/SKILL.md)
+- 每个目标合并后只记一次。大等级取实际记录能证明的最高档，小数只反映达到该档的独立事项数。详见[五级判据](ai-rank/references/levels.md)。
+- 工资条小剧场是等级对应的段子。5 倍速、10 倍速和 2027 年的薪资、家庭情节均为趣味文案，不是工时实测或雇主承诺。
+- 网站仅提供安装口令、安装包和模拟长图。评定发生在使用者的 AI 工具内。脚本不向本网站上传工作记录，当前助手会看到初步遮盖的节选。分享前请检查工具和模型落款。
+- 自动安装、访问历史和出图取决于助手能力和授权。完整流程使用 Node.js 18+。支持 Codex、Claude Code、WorkBuddy、DeepSeek Harness 的已适配格式，以及其他工具导出的 JSON 或 JSONL。找不到中文字体或原生画布时可用本地 HTML 阅读和保存同一张长图。
 
 ## 开发
 
-`node --test tests/rank.test.cjs` 使用虚构记录验证规则。修改交付文件后执行 `node release/build.cjs` 同步静态页和安装包。GitHub Pages 从 main 分支的 docs 目录发布。分发地址与二维码在 ai-rank/assets/entry.json，迁移时需要一起更换。
+`node --test tests/rank.test.cjs` 使用模拟记录核对规则。修改交付文件后执行 `node release/build.cjs` 更新 docs 目录中的安装包和口令页。需要新示例时用 `node ai-rank/scripts/rank.cjs demo example` 生成，将模拟长图更新到 docs/preview.png。

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="把这份报告扔给你的 AI 搭档，说「给我也来一份！」。让 AI 核对本人的工作记录，生成一张完整段位长图。">
+<link rel="icon" href="data:,">
+<title>我的 AI 段位 · 给我也来一份！</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f8f8ff;background:#090a18;font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif}button,a{cursor:pointer;font:inherit;color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #c5ff73;outline-offset:3px}
+main{width:min(90%,1050px);margin:0 auto 34px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-weight:bold;font-size:21px;padding:22px 0;border-bottom:1px solid #34354a}header b{font-size:30px;vertical-align:-2px;color:#c5ff73;margin-right:10px}header a{color:#c5ff73;font-size:16px}
+h1,h2,p{margin:0}h1{font-size:clamp(38px,5vw,71px);line-height:1.26;letter-spacing:-.04em;margin:12px 0 18px}h1 span{color:#c5ff73}h2{font-size:24px}#hero{display:grid;grid-template-columns:1.22fr 1fr;gap:4%;align-items:center;position:relative;padding:50px 0 16px}#intro{position:relative;z-index:1}.knot{width:100%;display:block}.tag{color:#c5ff73;font-weight:bold;font-size:15px}.lead{font-size:19px;color:#e3e3f6;max-width:29em}.muted{color:#b4b6cd;font-size:15px}
+button{border:0;border-radius:12px;background:#c5ff73;color:#101124;padding:16px;width:100%;font-size:20px;font-weight:bold;margin:24px 0 7px}button:hover{background:#d7ffa3}#status{text-align:center;font-size:14px;min-height:44px;color:#c8c8dd}
+#handoff{background:#1b1b31;border:1px solid #323349;border-radius:17px;padding:20px 24px;margin:14px 0 25px}#prompt{color:#eeeefc;font-size:16px;user-select:all;overflow-wrap:anywhere;line-height:1.75}#handoff strong{display:block;color:#bbb9da;font-size:15px;margin-bottom:8px}.row{flex-wrap:wrap;justify-content:flex-start;gap:22px;margin-top:8px}a{color:#c5ff73;font-weight:600}.foot{padding:18px 0 8px;border-top:1px solid #34354a;margin-top:24px}.small{font-size:14px;color:#b4b6cd}details{margin-top:12px}summary{cursor:pointer;font-weight:600;color:#e1e1f3}details p{padding:10px 0 4px}code{color:#fff;font-size:14px;overflow-wrap:anywhere;user-select:all}
+@media(max-width:780px){main{width:min(91%,540px)}header{font-size:18px;padding:12px 0}header a{font-size:14px}header b{font-size:24px}#hero{display:block;padding:28px 0 0}.knot{position:absolute;top:17px;right:-4%;width:44%;mask-image:linear-gradient(90deg,transparent 0%,black 45%)}h1{font-size:clamp(31px,8.1vw,47px);margin:12px 0 27px}.tag{font-size:13px}.lead{font-size:17px}.muted{font-size:14px}button{margin-top:19px;padding:14px 6px;font-size:18px}#handoff{margin:3px 0 17px;padding:14px 16px}#prompt{font-size:15px}.row{gap:15px;font-size:15px}#status{font-size:13px;min-height:40px}}
+</style></head>
+<body><main>
+<header><span><b>✳</b>我的 AI 段位</span><a href="https://github.com/Lanshuangan/ai-rank">GitHub 源码 ↗</a></header>
+<section id="hero"><div id="intro">
+<p class="tag">AI RANK　/　年度工作报告</p>
+<h1>给我也来一份<span>！</span><br><span>让 AI 查战绩。</span></h1>
+<p class="lead">把朋友的整张报告发给你的 AI 搭档，说声「给我也来一份！」</p>
+<p class="muted">也可以直接复制下面的口令，发给能安装 Skill、读取本人记录的 AI 助手。</p>
+<button id="copy">复制口令，让 AI 安装并出图</button>
+<p id="status" role="status">安装、核对记录和生成长图都由你的助手完成。</p>
+</div><img class="knot" alt="" src="assets/l4.jpg"></section>
+<section id="handoff"><strong>发给 AI 的完整口令</strong><p id="prompt">@@PROMPT@@</p></section>
+<div class="row"><a href="preview.png">看完整模拟报告 ↗</a><a href="ai-rank.zip" download="ai-rank.zip">下载 Skill 安装包 ↓</a></div>
+<details><summary>助手不能自行安装怎么办？</summary>
+<p class="muted">把 ZIP 交给支持 Agent Skills 的电脑端助手。或在项目目录运行下面的安装命令，再对助手说「用 ai-rank 给我也来一份」。</p>
+<code>npx skills add Lanshuangan/ai-rank --skill ai-rank</code>
+<p class="muted">有些工具会要求确认权限。若工具不开放历史，可提供本人的工作记录导出。没有可核实的记录就不会生成个人等级。</p></details>
+<p class="foot small">本页不读取或接收历史。评定时，当前 AI 助手会看到经过初步遮盖的记录节选。小剧场按等级配梗，倍速与薪酬均为趣味文案。</p>
+</main><script>
+const promptText=document.getElementById('prompt'),statusLine=document.getElementById('status');
+document.getElementById('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(promptText.textContent);statusLine.textContent='已复制。粘贴到 AI 助手并发送即可。'}
+  catch{window.getSelection().selectAllChildren(promptText);statusLine.textContent='请长按下方选中的口令复制。'}
+};
+</script></body></html>
