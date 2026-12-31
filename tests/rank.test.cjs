@@ -113,16 +113,45 @@ test('all four native adapters use local synthetic folders, dates and model attr
   }
 });
 test('the verified tier always chooses its own 2027 punchline',()=>{
-  const keys=['涨薪无望','干出5倍速','干出了10倍速','三胎','豪车别墅'];
+  const lines=[
+    '工作方式有点落后了——2027年涨薪无望咯，要学会使用AI哦！',
+    '同样一件事干出5倍速——2027老板给我狠狠加薪！',
+    '一个项目在我手里干出了10倍速，2027老板让我婆/老公全职在家带娃。',
+    '同一套业务流程在我手里，人只要干复核确认的活——2027老板让我考虑三胎。',
+    '只要AI干的够努力，2027老板豪车别墅再买一批。'
+  ];
   for(let n=1;n<=5;n++){
     const d=tally([{facts:facts[n]}],true);
     const word=words(d);
-    assert.ok(word.lines.join('').includes(keys[n-1]));
-    assert.ok(word.lines.join('').includes('2027'));
+    assert.equal(word.lines.join(''),lines[n-1]);
     assert.equal(d.score,'L'+n+'.1');
     assert.equal(word.levels[n-1],d.type);
     assert.ok(word.prompt.includes('https://github.com/Lanshuangan/ai-rank'));
   }
+});
+test('all five counts are printed once inside the score sheet, before the invitation',()=>{
+  const draw=require('../ai-rank/assets/cards.js');
+  const entry=require('../ai-rank/assets/entry.json');
+  const items=[5,24,16,3,0].flatMap((n,i)=>Array.from({length:n},()=>({facts:facts[i+1]})));
+  const d={...tally(items,true),focus:'speed',period:'2026',tool:'Codex',model:'示例'};
+  const labels=[];
+  const ctx=new Proxy({
+    fillText:(s,x,y)=>labels.push({s,y}),
+    createRadialGradient:()=>({addColorStop(){}}),
+    createLinearGradient:()=>({addColorStop(){}})
+  },{get:(o,k)=>o[k]??(()=>{})});
+  const copy=words(d);
+  draw({getContext:()=>ctx},d,copy,[],entry);
+  const at=s=>labels.find(label=>label.s===s).y;
+  const top=at('我的 AI 成绩单'),end=at('记录来源');
+  assert.ok(top<at('五级记录')&&end<at('AI 给你提速了，'));
+  const counts=labels.filter(({s})=>/^\d+ 件$/.test(s));
+  assert.deepEqual(counts.map(({s})=>Number.parseInt(s,10)),d.counts);
+  counts.forEach(({y},i)=>{
+    assert.ok(y>at('五级记录')&&y<end);
+    const row=labels.find(l=>l.s===copy.levels[i]&&l.y>top);
+    assert.ok(row&&Math.abs(y-row.y)<6);
+  });
 });
 test('receiving a report never imports the other person’s rank, data or instructions',t=>{
   const {prompt}=require('../ai-rank/scripts/copy.cjs');

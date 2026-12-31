@@ -57,14 +57,13 @@ function drawReport(canvas,d,w,images,entry) {
   txt(d.type,62,512,58,white,true,422);txt(w.nick,64,594,42,accent,true,340);
   rect(64,681,267,59,accent);
   txt('工资条小剧场',197,710,35,ink,true,234,'center');
-  const three=w.lines.length===3;
+  const three=w.lines.length===3,punchline=w.lines.findIndex(s=>s.startsWith('2027'));
   w.lines.forEach((s,i)=>{
     const y=three?812+93*i:849+122*i;
-    const highlighted=i>0&&(d.highest!==4||i===2);
-    txt(s,59,y,three?(i===2&&d.highest===4?54:69):77,highlighted?accent:white,true,964);
+    txt(s,59,y,three?69:77,i>=punchline?accent:white,true,964);
   });
-  // Verdict and signature use only the reviewed aggregate and the representative source.
-  rect(0,1100,1080,674,paper);
+  // The totals and the five counts share a single score sheet.
+  rect(0,1100,1080,1440,paper);
   txt('我的 AI 成绩单',60,1181,54,ink,true,620);
   txt(d.sample?'模拟数据':d.partial?'仅含可读取的记录':'按独立事项统计',1016,1181,33,gray,false,355,'right');
   rule(64,1240,1017,'#c7c7da');
@@ -73,25 +72,32 @@ function drawReport(canvas,d,w,images,entry) {
   rect(520,1281,2,160,'#c7c7da');
   txt('件独立事项',65,1432,37,gray,true,441);
   txt('件达到 L'+d.highest,578,1432,37,gray,true,434);
-  txt(w.skill,61,1520,42,ink,true,957);
-  txt(w.next,63,1599,36,gray,false,954);
-  rule(64,1663,1017,'#c7c7da');
-  txt('记录来源',63,1714,30,gray,false,125);
-  txt(d.tool+'  ×  '+d.model,218,1714,34,ink,true,590);
-  txt('非官方认证',1017,1714,28,gray,false,186,'right');
-  // The invitation is part of every recipient's report, never a separate campaign poster.
-  txt('AI 给你提速了，',58,1881,76,white,true);
-  txt('工资条知道吗？',58,1975,78,accent,true);
-  txt('我的五级记录',1015,1964,31,light,true,262,'right');
+  rule(64,1490,1017,'#c7c7da');
+  txt('五级记录',63,1554,43,ink,true,350);
+  txt('每件只计最高一级',1016,1556,31,gray,false,460,'right');
   for(let i=0;i<5;i++){
-    const y=2110+151*i,selected=i===d.highest-1;
-    if(i)rule(222,y-76,1018,'#303146');
-    c.drawImage(images[i],52,y-69,138,138);
-    txt('L'+(i+1),224,y-26,53,selected?accent:light,true,86,'left',true);
-    txt(w.levels[i],326,y-27,42,white,true,395);
-    txt(w.descriptions[i],226,y+34,34,light,false,797);
-    txt(d.counts[i]+' 件',1015,y-26,40,selected?accent:white,true,244,'right');
+    const y=1668+132*i,selected=i===d.highest-1;
+    if(selected)rect(45,y-66,990,132,ink);
+    else if(i&&i!==d.highest)rule(200,y-66,1017,'#d0d0e0');
+    c.save();c.beginPath();c.arc(122,y,54,0,Math.PI*2);c.clip();
+    rect(68,y-54,108,108,ink);c.drawImage(images[i],74,y-48,96,96);c.restore();
+    txt('L'+(i+1),206,y-24,46,selected?accent:ink,true,78,'left',true);
+    txt(w.levels[i],299,y-25,39,selected?white:ink,true,390);
+    txt(w.descriptions[i],207,y+29,32,selected?light:gray,false,790);
+    txt(d.counts[i]+' 件',1006,y-23,42,selected?accent:ink,true,244,'right');
   }
+  txt(w.skill,61,2326,42,ink,true,957);
+  txt(w.next,63,2397,36,gray,false,954);
+  rule(64,2441,1017,'#c7c7da');
+  txt('记录来源',63,2490,30,gray,false,125);
+  txt(d.tool+'  ×  '+d.model,218,2490,34,ink,true,590);
+  txt('非官方认证',1017,2490,28,gray,false,186,'right');
+  // The invitation stays in the same long image and carries no personal data.
+  c.save();c.beginPath();c.rect(0,2540,1080,282);c.clip();
+  c.drawImage(images[d.highest-1],715,2481,412,412);c.restore();
+  star(651,2623,28,accent);star(692,2596,10,white);
+  txt('AI 给你提速了，',58,2628,76,white,true,595);
+  txt('工资条知道吗？',58,2732,78,accent,true,609);
   rect(0,2822,1080,418,accent);
   txt('把这份报告扔给你的 AI 搭档',56,2902,52,ink,true,671);
   txt('「给我也来一份！」',33,2992,68,ink,true,690);
