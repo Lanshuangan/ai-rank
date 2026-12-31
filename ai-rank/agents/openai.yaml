@@ -1,0 +1,4 @@
+interface:
+  display_name: "我的 AI 段位"
+  short_description: "用工作记录测五级 AI 段位，生成带效率对比和涨薪金句的朋友圈双图"
+  default_prompt: "用 $ai-rank 测测我的 AI 段位，根据本人当前工具今年的工作记录生成分享卡和完整报告。"

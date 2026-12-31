@@ -1,0 +1,10 @@
+/.work/
+/node_modules/
+/模拟报告/
+/ai-rank.zip
+/好友挑战.png
+/web/
+*.log
+.env*
+.DS_Store
+Thumbs.db
