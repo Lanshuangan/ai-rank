@@ -1,7 +1,7 @@
 'use strict';
 // A single image. The browser and the optional native PNG exporter draw the same page.
 function drawReport(canvas,d,w,images,entry) {
-  canvas.width=1080;canvas.height=3780;
+  canvas.width=1080;canvas.height=3740;
   const c=canvas.getContext('2d'),ink='#090a18',paper='#f2f1fa',gray='#53536c',light='#c5c6e0',white='#ffffff';
   const face='"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Noto Sans SC","WenQuanYi Zen Hei",sans-serif';
   const latin='Arial,"Helvetica Neue","Liberation Sans",sans-serif';
@@ -63,7 +63,7 @@ function drawReport(canvas,d,w,images,entry) {
     txt(s,59,y,three?69:77,i>=punchline?accent:white,true,964);
   });
   // The totals and the five counts share a single score sheet.
-  rect(0,1100,1080,920,paper);
+  rect(0,1100,1080,1342,paper);
   txt('我的 AI 成绩单',60,1181,54,ink,true,620);
   txt(d.sample?'模拟数据':d.partial?'仅含可读取的记录':'按独立事项统计',1016,1181,33,gray,false,355,'right');
   rule(64,1240,1017,'#c7c7da');
@@ -76,35 +76,45 @@ function drawReport(canvas,d,w,images,entry) {
   txt('五级记录',63,1554,43,ink,true,350);
   txt('每件只计最高一级',1016,1556,31,gray,false,460,'right');
   for(let i=0;i<5;i++){
-    const x=148+196*i,selected=i===d.highest-1;
-    if(selected)rect(x-90,1600,180,236,ink);
-    c.save();c.beginPath();c.arc(x,1664,49,0,Math.PI*2);c.clip();
-    rect(x-49,1615,98,98,ink);c.drawImage(images[i],x-44,1620,88,88);c.restore();
-    txt('L'+(i+1),x,1747,38,selected?accent:gray,true,155,'center',true);
-    txt(d.counts[i]+' 件',x,1799,40,selected?white:ink,true,164,'center');
+    const y=1668+132*i,selected=i===d.highest-1;
+    if(selected)rect(45,y-66,990,132,ink);
+    else if(i&&i!==d.highest)rule(200,y-66,1017,'#d0d0e0');
+    c.save();c.beginPath();c.arc(122,y,54,0,Math.PI*2);c.clip();
+    rect(68,y-54,108,108,ink);c.drawImage(images[i],74,y-48,96,96);c.restore();
+    txt('L'+(i+1),206,y-24,46,selected?accent:ink,true,78,'left',true);
+    txt(w.levels[i],299,y-25,39,selected?white:ink,true,390);
+    txt(w.descriptions[i],207,y+29,32,selected?light:gray,false,790);
+    txt(d.counts[i]+' 件',1006,y-23,42,selected?accent:ink,true,244,'right');
   }
-  txt(w.skill,61,1898,42,ink,true,957);
-  txt(w.next,63,1964,36,gray,false,954);
+  txt(w.skill,61,2326,42,ink,true,957);
+  txt(w.next,63,2397,36,gray,false,954);
+  rule(64,2441,1017,'#c7c7da');
   // Keep the source sentence and the actual evidence thresholds together.
-  rect(0,2020,1080,1060,white);
-  txt(w.source[0],59,2090,41,ink,true,965);
-  txt(w.source[1],59,2150,41,ink,true,965);
-  rect(48,2210,984,80,ink);
-  txt('等级',107,2250,34,white,true,100,'center');
-  txt('人才类型',173,2250,34,white,true,222);
-  txt('等级判定标准说明',421,2250,34,white,true,588);
-  let top=2290;
+  rect(0,2442,1080,598,white);
+  const source=w.source.join('');
+  c.font=font(29,true,false);
+  if(c.measureText(source).width<=992){
+    txt(source,57,2486,29,gray,true,966);
+  }else{
+    txt(w.source[0],57,2468,27,gray,true,966);
+    txt(w.source[1],57,2502,27,gray,true,966);
+  }
+  rect(48,2528,984,54,'#33344c');
+  txt('等级',94,2555,26,white,true,80,'center');
+  txt('人才类型',148,2555,26,white,true,175);
+  txt('等级判定标准说明',345,2555,26,white,true,675);
+  let top=2582;
   w.criteria.forEach((lines,i)=>{
-    const h=lines.length*43+26,center=top+h/2;
+    const h=78,center=top+h/2;
     const selected=i===d.highest-1;
     if(selected){rect(48,top,984,h,'#eae8fa');rect(48,top,7,h,'#6350c5');}
     rule(48,top+h-1,1032,'#d1d1e2');
-    txt('L'+(i+1),107,center,38,selected?'#5038ab':ink,true,90,'center',true);
-    txt(w.levels[i],173,center,34,ink,selected,230);
-    lines.forEach((line,j)=>txt(line,421,top+34+j*43,33,ink,false,593));
+    txt('L'+(i+1),94,center,28,selected?'#5038ab':ink,true,76,'center',true);
+    txt(w.levels[i],148,center,26,ink,selected,180);
+    lines.forEach((line,j)=>txt(line,345,center+(j-(lines.length-1)/2)*31,26,ink,false,675));
     top+=h;
   });
-  txt('按有记录的最高等级评定，一次真实试点也算。',59,3024,33,gray,false,968);
+  txt('按有记录的最高等级评定，一次真实试点也算。',57,3005,26,gray,false,966);
   // The invitation stays in the same long image and carries no personal data.
   const invite=canvas.height-700;
   c.save();c.beginPath();c.rect(0,invite,1080,282);c.clip();

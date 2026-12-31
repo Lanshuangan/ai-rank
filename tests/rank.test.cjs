@@ -147,22 +147,27 @@ test('five counts stay in the score sheet and five criteria follow the source st
   const d={...tally(items,true),focus:'speed',period:'2026',tool:'Codex',model:'示例'};
   const labels=[];
   const ctx=new Proxy({
-    fillText:(s,x,y)=>labels.push({s,y}),
+    fillText:(s,x,y)=>labels.push({s,x,y}),
+    measureText:()=>({width:900}),
     createRadialGradient:()=>({addColorStop(){}}),
     createLinearGradient:()=>({addColorStop(){}})
   },{get:(o,k)=>o[k]??(()=>{})});
   const copy=words(d);
   draw({getContext:()=>ctx},d,copy,[],entry);
   const at=s=>labels.find(label=>label.s===s).y;
-  const top=at('我的 AI 成绩单'),end=at(copy.source[0]);
+  const top=at('我的 AI 成绩单'),end=at(copy.source.join(''));
   assert.ok(top<at('五级记录')&&end<at('AI 给你提速了，'));
   const heading=at('等级判定标准说明');
-  assert.ok(end<at(copy.source[1])&&at(copy.source[1])<heading);
+  assert.ok(end<heading);
+  assert.ok(at('AI 给你提速了，')-end<700);
   const counts=labels.filter(({s})=>/^\d+ 件$/.test(s));
   assert.deepEqual(counts.map(({s})=>Number.parseInt(s,10)),d.counts);
   counts.forEach(({x,y},i)=>{
     assert.ok(y>at('五级记录')&&y<end);
-    assert.ok(labels.some(l=>l.s==='L'+(i+1)&&l.x===x&&l.y>top&&l.y<y));
+    assert.ok(labels.some(l=>l.s==='L'+(i+1)&&l.x<x&&Math.abs(l.y-y)<4));
+    assert.ok(labels.some(l=>l.s===copy.levels[i]&&l.x<x&&Math.abs(l.y-y)<4));
+    assert.equal(at(copy.descriptions[i]),y+52);
+    assert.equal(y,1645+132*i);
     const type=labels.find(l=>l.s===copy.levels[i]&&l.y>heading);
     assert.ok(type&&type.y<at('AI 给你提速了，'));
     for(const line of copy.criteria[i])assert.ok(Math.abs(at(line)-type.y)<50);
@@ -187,7 +192,7 @@ test('one continuous report, fallback HTML and share handoff',async()=>{
   assert.ok(html.includes('https://github.com/Lanshuangan/ai-rank'));
   if(files.png){
     const raw=fs.readFileSync(files.png);
-    assert.equal(raw.readUInt32BE(16),1080);assert.equal(raw.readUInt32BE(20),3780);
+    assert.equal(raw.readUInt32BE(16),1080);assert.equal(raw.readUInt32BE(20),3740);
     assert.ok(html.includes(raw.toString('base64')));
   }
 });
