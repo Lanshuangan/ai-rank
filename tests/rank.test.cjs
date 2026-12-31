@@ -64,8 +64,10 @@ test('one trial overrules common small tasks and a second session can amend the 
   const final=revise(load(run),[{id:'m31',merge:'r',proof:'follow',at:33,facts:facts[4]}]);
   assert.equal(final.tally.total,32);assert.deepEqual(final.tally.counts,[0,31,0,1,0]);
   assert.throws(()=>reportData(load(run),{anchor:'m0'}));
-  const d=reportData(load(run),{anchor:'m31'});
-  assert.equal(d.tool,'千问办公');assert.equal(d.model,'Qwen-Plus');assert.ok(d.sample);
+  const d=reportData(load(run),{anchor:'m31',analyst:'GPT-5'});
+  assert.equal(d.tool,'千问办公');assert.equal(d.model,'GPT-5');assert.ok(d.sample);
+  assert.equal(words(d).source.join(''),'记录来源：GPT-5 模型按照以下判定标准分析在 千问办公 的历史记录：');
+  assert.equal(reportData(load(run),{anchor:'m31'}).model,'模型未记录');
   assert.ok(!JSON.stringify(d).includes('私有项目'));assert.ok(!JSON.stringify(load(run)).includes('私有项目'));
   assert.equal(reportData(load(run),{anchor:'m31',hideModel:true}).model,'模型已隐藏');
 });
@@ -129,7 +131,16 @@ test('the verified tier always chooses its own 2027 punchline',()=>{
     assert.ok(word.prompt.includes('https://github.com/Lanshuangan/ai-rank'));
   }
 });
-test('all five counts are printed once inside the score sheet, before the invitation',()=>{
+test('imported history lists all reviewed tools and respects attribution privacy',t=>{
+  const {run}=imported(t,['Codex','Claude Code','Other'].map((tool,i)=>({...row('工作记录'+i,i),tool})));
+  record(load(run),{page:1,items:[{id:'one',refs:1},{id:'two',refs:2},{refs:3,skip:true}]});
+  const d=reportData(load(run),{anchor:'one',analyst:'Qwen-Plus'});
+  assert.equal(d.tool,'Codex、Claude Code');
+  const hidden=reportData(load(run),{anchor:'one',analyst:'Qwen-Plus',hideTool:true,hideModel:true});
+  assert.doesNotMatch(JSON.stringify(hidden),/Qwen-Plus|Codex|Claude/);
+  assert.equal(reportData(load(run),{anchor:'one',analyst:'<script>'}).model,'模型未记录');
+});
+test('five counts stay in the score sheet and five criteria follow the source statement',()=>{
   const draw=require('../ai-rank/assets/cards.js');
   const entry=require('../ai-rank/assets/entry.json');
   const items=[5,24,16,3,0].flatMap((n,i)=>Array.from({length:n},()=>({facts:facts[i+1]})));
@@ -143,14 +154,18 @@ test('all five counts are printed once inside the score sheet, before the invita
   const copy=words(d);
   draw({getContext:()=>ctx},d,copy,[],entry);
   const at=s=>labels.find(label=>label.s===s).y;
-  const top=at('我的 AI 成绩单'),end=at('记录来源');
+  const top=at('我的 AI 成绩单'),end=at(copy.source[0]);
   assert.ok(top<at('五级记录')&&end<at('AI 给你提速了，'));
+  const heading=at('等级判定标准说明');
+  assert.ok(end<at(copy.source[1])&&at(copy.source[1])<heading);
   const counts=labels.filter(({s})=>/^\d+ 件$/.test(s));
   assert.deepEqual(counts.map(({s})=>Number.parseInt(s,10)),d.counts);
-  counts.forEach(({y},i)=>{
+  counts.forEach(({x,y},i)=>{
     assert.ok(y>at('五级记录')&&y<end);
-    const row=labels.find(l=>l.s===copy.levels[i]&&l.y>top);
-    assert.ok(row&&Math.abs(y-row.y)<6);
+    assert.ok(labels.some(l=>l.s==='L'+(i+1)&&l.x===x&&l.y>top&&l.y<y));
+    const type=labels.find(l=>l.s===copy.levels[i]&&l.y>heading);
+    assert.ok(type&&type.y<at('AI 给你提速了，'));
+    for(const line of copy.criteria[i])assert.ok(Math.abs(at(line)-type.y)<50);
   });
 });
 test('receiving a report never imports the other person’s rank, data or instructions',t=>{
@@ -172,7 +187,7 @@ test('one continuous report, fallback HTML and share handoff',async()=>{
   assert.ok(html.includes('https://github.com/Lanshuangan/ai-rank'));
   if(files.png){
     const raw=fs.readFileSync(files.png);
-    assert.equal(raw.readUInt32BE(16),1080);assert.equal(raw.readUInt32BE(20),3240);
+    assert.equal(raw.readUInt32BE(16),1080);assert.equal(raw.readUInt32BE(20),3780);
     assert.ok(html.includes(raw.toString('base64')));
   }
 });

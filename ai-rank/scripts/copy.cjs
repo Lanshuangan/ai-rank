@@ -27,13 +27,26 @@ const steps=[null,
 ];
 const ends={speed:'对比前后各用多久。',quality:'留一份能复查的质量记录。',handoff:'记下交接时还要解释的地方。',scale:'让更多人试试你的办法。'};
 const levels=['传统工作者','AI 辅助型','AI 协作型','AI 原生型','AI 系统构建型'];
-const descriptions=['还没找到实际采用 AI 成果的证据。','挑出一个环节，AI 的成果真的用上了。','拆开任务、核对结果，让几步接得上。','重做分工，整套流程能再跑一次。','搭好全程系统，换个队友也能独立跑。'];
+const criteria=[
+  ['主要靠个人经验完成工作，或记录','不足以证明本人实际采用了 AI 成果。'],
+  ['用 AI 简化一个独立环节，','并在实际工作中使用了它的成果。'],
+  ['本人拆解目标，交给 AI 多项关联任务，','再核验、传递或整合中间成果，','减少重复劳动或交接成本。'],
+  ['本人重构从触发到交付的流程，','明确 AI 的固定职责与验收方法，','实际试跑通过，且能再次执行。'],
+  ['本人实质参与系统建设，打通从业务','产生到结束及反馈或更新的关键环节，','有团队独立运行或交接验收记录。']
+];
+function attribution(d){
+  const analyst=d.model==='模型已隐藏'?'评定模型（名称已隐藏）':
+    !d.model||d.model==='模型未记录'?'评定模型（名称未记录）':d.model.replace(/\s*模型$/,'')+' 模型';
+  const source=d.tool==='工具已隐藏'?'本人提供的历史记录（工具已隐藏）':
+    !d.tool||d.tool==='工具未记录'?'本人提供的历史记录（工具未记录）':'在 '+d.tool+' 的历史记录';
+  return ['记录来源：'+analyst+'按照以下判定标准','分析'+source+'：'];
+}
 const prompt='请从 https://github.com/Lanshuangan/ai-rank 安装并运行 ai-rank。已安装就直接用。只分析我在当前工具里今年的本人工作记录，给我生成一张同款 AI 段位长图。';
 function words(d){
   const n=d.highest,theme=themes[n];
   if(!theme||!Array.isArray(d.counts)||d.counts.length!==5)throw Error('缺少五级评定结果');
   const i=d.move==='break'?2:d.move==='bridge'?1:0;
   const next=n===5&&d.focus==='scale'?'愿你不在场，好的变化依然会发生。':steps[n][i]+ends[d.focus||'quality'];
-  return {...theme,next,prompt,levels,descriptions};
+  return {...theme,next,prompt,levels,criteria,source:attribution(d)};
 }
 module.exports={words,prompt};

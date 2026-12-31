@@ -1,7 +1,7 @@
 'use strict';
 // A single image. The browser and the optional native PNG exporter draw the same page.
 function drawReport(canvas,d,w,images,entry) {
-  canvas.width=1080;canvas.height=3240;
+  canvas.width=1080;canvas.height=3780;
   const c=canvas.getContext('2d'),ink='#090a18',paper='#f2f1fa',gray='#53536c',light='#c5c6e0',white='#ffffff';
   const face='"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Noto Sans SC","WenQuanYi Zen Hei",sans-serif';
   const latin='Arial,"Helvetica Neue","Liberation Sans",sans-serif';
@@ -31,7 +31,7 @@ function drawReport(canvas,d,w,images,entry) {
     for(let r=0;r<dots.length;r++)for(let j=0;j<dots.length;j++)if(dots[r][j]==='1')rect(x+scale*j,y+scale*r,scale,scale,'#000000');
   }
   const stamp=d.sample?'模拟示例':d.partial?'部分记录':d.project?'当前项目':'依据工作记录';
-  rect(0,0,1080,3240,ink);
+  rect(0,0,1080,canvas.height,ink);
   const long=d.score.length>4;
   c.drawImage(images[d.highest-1],long?441:411,143,759,759);
   const fade=long?252:131;
@@ -63,7 +63,7 @@ function drawReport(canvas,d,w,images,entry) {
     txt(s,59,y,three?69:77,i>=punchline?accent:white,true,964);
   });
   // The totals and the five counts share a single score sheet.
-  rect(0,1100,1080,1440,paper);
+  rect(0,1100,1080,920,paper);
   txt('我的 AI 成绩单',60,1181,54,ink,true,620);
   txt(d.sample?'模拟数据':d.partial?'仅含可读取的记录':'按独立事项统计',1016,1181,33,gray,false,355,'right');
   rule(64,1240,1017,'#c7c7da');
@@ -76,34 +76,48 @@ function drawReport(canvas,d,w,images,entry) {
   txt('五级记录',63,1554,43,ink,true,350);
   txt('每件只计最高一级',1016,1556,31,gray,false,460,'right');
   for(let i=0;i<5;i++){
-    const y=1668+132*i,selected=i===d.highest-1;
-    if(selected)rect(45,y-66,990,132,ink);
-    else if(i&&i!==d.highest)rule(200,y-66,1017,'#d0d0e0');
-    c.save();c.beginPath();c.arc(122,y,54,0,Math.PI*2);c.clip();
-    rect(68,y-54,108,108,ink);c.drawImage(images[i],74,y-48,96,96);c.restore();
-    txt('L'+(i+1),206,y-24,46,selected?accent:ink,true,78,'left',true);
-    txt(w.levels[i],299,y-25,39,selected?white:ink,true,390);
-    txt(w.descriptions[i],207,y+29,32,selected?light:gray,false,790);
-    txt(d.counts[i]+' 件',1006,y-23,42,selected?accent:ink,true,244,'right');
+    const x=148+196*i,selected=i===d.highest-1;
+    if(selected)rect(x-90,1600,180,236,ink);
+    c.save();c.beginPath();c.arc(x,1664,49,0,Math.PI*2);c.clip();
+    rect(x-49,1615,98,98,ink);c.drawImage(images[i],x-44,1620,88,88);c.restore();
+    txt('L'+(i+1),x,1747,38,selected?accent:gray,true,155,'center',true);
+    txt(d.counts[i]+' 件',x,1799,40,selected?white:ink,true,164,'center');
   }
-  txt(w.skill,61,2326,42,ink,true,957);
-  txt(w.next,63,2397,36,gray,false,954);
-  rule(64,2441,1017,'#c7c7da');
-  txt('记录来源',63,2490,30,gray,false,125);
-  txt(d.tool+'  ×  '+d.model,218,2490,34,ink,true,590);
-  txt('非官方认证',1017,2490,28,gray,false,186,'right');
+  txt(w.skill,61,1898,42,ink,true,957);
+  txt(w.next,63,1964,36,gray,false,954);
+  // Keep the source sentence and the actual evidence thresholds together.
+  rect(0,2020,1080,1060,white);
+  txt(w.source[0],59,2090,41,ink,true,965);
+  txt(w.source[1],59,2150,41,ink,true,965);
+  rect(48,2210,984,80,ink);
+  txt('等级',107,2250,34,white,true,100,'center');
+  txt('人才类型',173,2250,34,white,true,222);
+  txt('等级判定标准说明',421,2250,34,white,true,588);
+  let top=2290;
+  w.criteria.forEach((lines,i)=>{
+    const h=lines.length*43+26,center=top+h/2;
+    const selected=i===d.highest-1;
+    if(selected){rect(48,top,984,h,'#eae8fa');rect(48,top,7,h,'#6350c5');}
+    rule(48,top+h-1,1032,'#d1d1e2');
+    txt('L'+(i+1),107,center,38,selected?'#5038ab':ink,true,90,'center',true);
+    txt(w.levels[i],173,center,34,ink,selected,230);
+    lines.forEach((line,j)=>txt(line,421,top+34+j*43,33,ink,false,593));
+    top+=h;
+  });
+  txt('按有记录的最高等级评定，一次真实试点也算。',59,3024,33,gray,false,968);
   // The invitation stays in the same long image and carries no personal data.
-  c.save();c.beginPath();c.rect(0,2540,1080,282);c.clip();
-  c.drawImage(images[d.highest-1],715,2481,412,412);c.restore();
-  star(651,2623,28,accent);star(692,2596,10,white);
-  txt('AI 给你提速了，',58,2628,76,white,true,595);
-  txt('工资条知道吗？',58,2732,78,accent,true,609);
-  rect(0,2822,1080,418,accent);
-  txt('把这份报告扔给你的 AI 搭档',56,2902,52,ink,true,671);
-  txt('「给我也来一份！」',33,2992,68,ink,true,690);
-  txt('安装并运行 ai-rank，用我今年的工作记录出图。',59,3080,33,ink,true,670);
-  txt('https://github.com/'+entry.repo,59,3169,39,ink,true,686,'left',true);
-  qr(777,2870);
-  txt('扫码复制完整口令',900,3171,30,ink,true,264,'center');
+  const invite=canvas.height-700;
+  c.save();c.beginPath();c.rect(0,invite,1080,282);c.clip();
+  c.drawImage(images[d.highest-1],715,invite-59,412,412);c.restore();
+  star(651,invite+83,28,accent);star(692,invite+56,10,white);
+  txt('AI 给你提速了，',58,invite+88,76,white,true,595);
+  txt('工资条知道吗？',58,invite+192,78,accent,true,609);
+  rect(0,invite+282,1080,418,accent);
+  txt('把这份报告扔给你的 AI 搭档',56,invite+362,52,ink,true,671);
+  txt('「给我也来一份！」',33,invite+452,68,ink,true,690);
+  txt('安装并运行 ai-rank，用我今年的工作记录出图。',59,invite+540,33,ink,true,670);
+  txt('https://github.com/'+entry.repo,59,invite+629,39,ink,true,686,'left',true);
+  qr(777,invite+330);
+  txt('扫码复制完整口令',900,invite+631,30,ink,true,264,'center');
 }
 if(typeof module!=='undefined')module.exports=drawReport;

@@ -78,7 +78,7 @@ async function publish(d,dir){
   if(api){
     try{
       const images=await Promise.all(art.map(img=>api.loadImage(img)));
-      const canvas=api.createCanvas(1080,3240);
+      const canvas=api.createCanvas(1080,3780);
       drawReport(canvas,d,w,images,entry);
       png=canvas.toBuffer('image/png');
     }catch{png=null;}

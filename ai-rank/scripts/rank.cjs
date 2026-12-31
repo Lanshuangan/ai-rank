@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {randomBytes}=require('node:crypto');
-const {scan,date,hash}=require('./history.cjs');
+const {scan,date,hash,tag}=require('./history.cjs');
 const check=(ok,message)=>{if(!ok)throw Error(message);};
 const names=['','传统工作者','AI 辅助型','AI 协作型','AI 原生型','AI 系统构建型'];
 const gates={2:['use'],3:['use','split','link','save'],4:['use','change','path','role','check','pass','repeat'],5:['use','build','cycle','connect','team']};
@@ -165,17 +165,14 @@ function reportData(s,selection={}){
   check(['speed','quality','handoff','scale'].includes(focus),'目标请用 speed、quality、handoff 或 scale');
   const chosen=s.items.find(i=>i.id===anchor);
   check(!t.total||chosen&&grade(chosen.facts)===t.highest,'请选一个最高级的事项作为 anchor');
-  const refs=chosen?chosen.refs:[];
-  const evidence=read(s,refs);
-  const ref=evidence[refs.indexOf(chosen?.at)]||evidence.at(-1);
-  const same=evidence.filter(r=>r.sid===ref?.sid);
-  const unique=key=>{
-    const values=new Set(same.map(r=>r[key]).filter(Boolean));
-    return values.size===1?[...values][0]:'';
-  };
-  const origin=ref?.tool||unique('tool');
-  const tool=selection.hideTool?'工具已隐藏':origin||(!s.opts.input?s.label:'工具未记录');
-  const model=selection.hideModel?'模型已隐藏':ref?.model||(unique('tool')===origin?unique('model'):'')||'模型未记录';
+  // Attribute the source across the reviewed items, not just the highest example.
+  const refs=s.opts.input?[...new Set(s.items.flatMap(i=>i.refs))]:(chosen?.refs||[]);
+  const evidence=refs.length?read(s,refs):[];
+  const tools=s.opts.input?[...new Set(evidence.map(r=>r.tool).filter(Boolean))]:[s.label];
+  const source=tools.length>2?tools[0]+' 等 '+tools.length+' 款工具':tools.join('、');
+  const tool=selection.hideTool?'工具已隐藏':source||'工具未记录';
+  // A model that authored an old message did not necessarily evaluate this report.
+  const model=selection.hideModel?'模型已隐藏':tag(selection.analyst)||'模型未记录';
   return {...t,period:s.period,focus,tool,model,partial:Object.values(s.stats).some(Boolean),project:s.opts.project,sample:!!s.opts.sample};
 }
 function cli(args) {

@@ -49,11 +49,11 @@ UTF-8 的 JSON 数组或每行一个对象的 JSONL。按时间顺序，保留�
 4. 将 `{"anchor":"a2","focus":"handoff"}` 通过标准输入传给 `node "R" report RUN "我的AI段位-本次"`。anchor 必须为最高级事项，无独立事项的 L1 可省略。focus 取 speed、quality、handoff、scale 之一。Windows PowerShell 可用 `'{"anchor":"a2","focus":"handoff"}' | node "R" report RUN "本次报告"`。输出文件名不可覆盖。检查来源、报告图、合计和小数。
 5. 执行 `node "R" discard RUN` 删除本次临时索引。取消或重新开始也清理旧索引。索引只存散列、时间、导入路径、编号、事实代码等，不存聊天正文。自行整理的临时导入副本用完清理，保留用户原件。
 
-若记录中出现内部模型或部署名称，给 report 的 JSON 增加 `"hideModel":true` 或 `"hideTool":true`。落款优先选证据锚点的来源。锚点缺失时，只有同一事项同一会话中来源明确且唯一时才补齐。仍缺失就标为未记录。
+若能核实当前负责分析的模型名称，在上一步 report 的 JSON 中加入 `analyst`。例如，只有确实由 GPT-5 执行分析时，才使用 `{"anchor":"a2","focus":"handoff","analyst":"GPT-5"}`。不要从导入消息的 model 字段推断本次评定模型。未知时省略 analyst。原生记录显示对应工具，导入记录按纳入评定的事项汇总工具名称。若名称敏感，加 `"hideModel":true` 或 `"hideTool":true`。
 
 ## 生成与交付
 
 - report 只需要证据编号与目标侧重。不接收用户填写的分数、工时或段子。按最后核对的最高级自动匹配工资条小剧场。5 倍、10 倍和 2027 年的情节都是固定笑点，不是实测或人事信息。
-- 有 `@napi-rs/canvas` 及中文字体时自动输出一张 1080 × 3240 的 `我的AI段位.png`。若当前工具内置此模块，可为本次命令将 NODE_PATH 指向工具自带 node_modules。
+- 有 `@napi-rs/canvas` 及中文字体时自动输出一张 1080 × 3780 的 `我的AI段位.png`。五级记录下方显示来源说明和等级判定标准表。若当前工具内置此模块，可为本次命令将 NODE_PATH 指向工具自带 node_modules。
 - 配套 HTML 仅呈现同一张长图，离线可下拉、保存、复制同款口令。找不到原生画布时，浏览器在本地绘图。HTML 不包含原始历史和索引。只给用户一份完整报告，PNG 可用时优先发 PNG。
 - 邀请区已经嵌入长图。朋友把图发给能安装 Skill 的 AI 助手，再说「给我也来一份！」。看不清图片时可扫码复制完整口令，要求助手从 https://github.com/Lanshuangan/ai-rank 安装后直接分析本人记录。若当前助手权限不足，再告知本人具体缺少的授权或所需导出。

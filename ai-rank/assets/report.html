@@ -13,7 +13,7 @@
 </style>
 </head>
 <body><main>
-<img width="1080" height="3240" id="report" alt="我的 AI 段位长图，含评定结果、工资条小剧场、五级记录和同款邀请。">
+<img width="1080" height="3780" id="report" alt="我的 AI 段位长图，含评定结果、工资条小剧场、五级记录、等级判定标准说明和同款邀请。">
 <footer>
 <div class="actions"><a class="btn" id="save" download="我的AI段位.png">保存整张长图</a><button id="copy">复制同款口令</button><button id="share" hidden>分享</button></div>
 <p id="status" role="status">可长按保存整图，转发给朋友。</p>
@@ -26,7 +26,8 @@ const el=id=>document.getElementById(id);
 const show=src=>{
   el('report').src=src;el('save').href=src;
   const counts=d.counts.map((n,i)=>'L'+(i+1)+' '+w.levels[i]+' '+n+' 件').join('，');
-  el('report').alt=d.score+' '+d.type+'。工资条小剧场。'+w.lines.join('')+' 我的 AI 成绩单。共 '+d.total+' 件，'+d.hits+' 件达到 L'+d.highest+'。五级记录。'+counts+'。'+w.skill+w.next+' 把这份报告扔给你的 AI 搭档，告诉它「给我也来一份！」';
+  const criteria=w.criteria.map((lines,i)=>'L'+(i+1)+' '+w.levels[i]+'，'+lines.join('')).join(' ');
+  el('report').alt=d.score+' '+d.type+'。工资条小剧场。'+w.lines.join('')+' 我的 AI 成绩单。共 '+d.total+' 件，'+d.hits+' 件达到 L'+d.highest+'。五级记录。'+counts+'。'+w.skill+w.next+w.source.join('')+criteria+' 把这份报告扔给你的 AI 搭档，告诉它「给我也来一份！」';
 };
 if(png)show('data:image/png;base64,'+png);
 else Promise.all(art.map(str=>new Promise((resolve,reject)=>{
